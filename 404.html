@@ -14,7 +14,31 @@
 <a class="brand" href="/"><img src="/icon.png" alt="">Renuo</a>
 <nav><a href="/guide/">Guide</a><a href="/support.html">Support</a><a href="/give.html">Give</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 </header>
-<main class="doc"><h1>Page not found</h1><p><a href="/">Go to the Renuo home page</a></p></main>
+<main class="doc">
+<div id="notfound"><h1>Page not found</h1><p><a href="/">Go to the Renuo home page</a></p></div>
+<!-- Friend challenge links (getrenuo.com/c/...). With Renuo installed, iOS opens them in the app and this page never shows. -->
+<div id="challenge" hidden>
+<h1>You've been challenged</h1>
+<p>A friend wants to see who can do more this week. Get Renuo on your iPhone, then open this link again to join the challenge.</p>
+<div class="hero-links"><span class="badge" id="store-soon">Coming soon to the App Store</span><a class="button" id="store-link" href="/guide/">See how it works</a></div>
+</div>
+</main>
+<script>
+// Once Renuo is live, put its App Store link here (App Store Connect > App Information > Apple ID),
+// e.g. "https://apps.apple.com/app/id1234567890". Left empty, the page says "Coming soon".
+var APP_STORE_URL = "";
+if (location.pathname.indexOf("/c/") === 0) {
+  document.getElementById("notfound").hidden = true;
+  document.getElementById("challenge").hidden = false;
+  document.title = "You've been challenged | Renuo";
+  if (APP_STORE_URL) {
+    document.getElementById("store-soon").hidden = true;
+    var a = document.getElementById("store-link");
+    a.href = APP_STORE_URL;
+    a.textContent = "Get Renuo on the App Store";
+  }
+}
+</script>
 <footer>
 <p>&copy; 2026 Renuo Labs LLC &middot; <a href="/guide/">Guide</a> &middot; <a href="/give.html">Give</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/support.html">Support</a> &middot; <a href="https://www.instagram.com/getrenuo/" rel="me">Instagram</a> &middot; <a href="mailto:support@getrenuo.com">support@getrenuo.com</a></p>
 <p>Renuo is a wellness app, not medical care. Apple, iPhone, Apple Watch and Apple Health are trademarks of Apple Inc.</p>

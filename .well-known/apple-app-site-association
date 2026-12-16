@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TG4K3Q467B.com.renuolabs.renuo"],
+        "components": [{ "/": "/c/*", "comment": "Friend challenge links" }]
+      }
+    ]
+  }
+}
