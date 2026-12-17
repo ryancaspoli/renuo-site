@@ -83,3 +83,9 @@ main.guide h1{margin-top:40px}
 @media (max-width:620px){.tapthrough{grid-template-columns:1fr}.tt-phone{max-width:280px;margin:0 auto}.tt-caption{min-height:0}}
 .give-soon{margin:28px 0 10px;padding:18px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .give-soon p{margin:0}
+.table-wrap{overflow-x:auto;margin:16px 0}
+.data-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.data-table th,.data-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);color:#d8d8dc}
+.data-table thead th{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;border-bottom-color:#3a3a3c}
+.data-table tbody th{color:var(--ink);font-weight:600;min-width:120px}
+.data-table td{min-width:150px}
