@@ -114,3 +114,4 @@ main.doc h3{font-size:18px;margin:26px 0 6px}
 .final .closing{margin-top:0}
 .final .badge{background:#000}
 .mission{font-size:15px;margin-top:22px}
+@media(max-width:560px){header{flex-wrap:wrap;gap:8px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{margin-left:0}}
