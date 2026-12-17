@@ -115,3 +115,14 @@ main.doc h3{font-size:18px;margin:26px 0 6px}
 .final .badge{background:#000}
 .mission{font-size:15px;margin-top:22px}
 @media(max-width:560px){header{flex-wrap:wrap;gap:8px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{margin-left:0}}
+.mq-label{color:var(--accent);font-weight:700;font-size:14px;margin:0 0 6px}
+.audiences,.pillars{margin:56px 0 8px;text-align:center}
+.ab-mission{font-size:clamp(20px,3.2vw,26px);line-height:1.4;font-weight:600;max-width:680px;margin:0 auto 28px}
+.ab-grid,.pgrid{display:grid;gap:14px;text-align:left;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ab-grid .tag,.pgrid .tag,.vpick .tag{color:var(--accent);font-weight:700;font-size:13px;margin:0 0 4px}
+.ab-grid .card p:not(.tag),.pgrid .card p:not(.tag){color:var(--muted);font-size:15px;margin:0}
+.ab-grid h3,.pgrid h3{margin:0 0 6px}
+.center{text-align:center;justify-content:center}
+.grid.pro{margin:28px 0 8px}
+.grid.pro{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
