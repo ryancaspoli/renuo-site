@@ -89,3 +89,8 @@ main.guide h1{margin-top:40px}
 .data-table thead th{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;border-bottom-color:#3a3a3c}
 .data-table tbody th{color:var(--ink);font-weight:600;min-width:120px}
 .data-table td{min-width:150px}
+.legal-strong{border:1.5px solid rgba(255,107,44,.7);border-radius:16px;padding:4px 20px;margin:20px 0}
+.legal-strong h2{margin-top:16px}
+.legal-strong p,.legal-strong li{font-weight:700;color:var(--ink)}
+main.doc .legal-strong p,main.doc .legal-strong li{color:var(--ink)}
+main.doc h3{font-size:18px;margin:26px 0 6px}
