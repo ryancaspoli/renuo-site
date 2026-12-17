@@ -94,3 +94,35 @@ main.guide h1{margin-top:40px}
 .legal-strong p,.legal-strong li{font-weight:700;color:var(--ink)}
 main.doc .legal-strong p,main.doc .legal-strong li{color:var(--ink)}
 main.doc h3{font-size:18px;margin:26px 0 6px}
+.eyebrow{display:inline-block;margin:20px 0 0;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--accent);font-size:14px;font-weight:600}
+.hero h1{margin-top:16px}
+.micro{color:var(--muted);font-size:14px;margin:12px 0 0}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:20px 0 8px}
+.compare p{margin:0;color:var(--muted)}
+.compare .tag{color:var(--ink);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.compare .accent{border:1.5px solid var(--accent)}
+.compare .accent .tag{color:var(--accent)}
+.compare .accent p:not(.tag){color:var(--ink)}
+.steps{list-style:none;padding:0;margin:20px 0 8px;border-left:2px solid var(--line)}
+.steps li{position:relative;padding:0 0 22px 24px}
+.steps li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.steps .time{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.03em}
+.steps h3{margin:2px 0 4px;font-size:18px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:20px 0 8px}
+.final{margin-top:56px;padding:28px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.final .closing{margin-top:0}
+.final .badge{background:#000}
+.mission{font-size:15px;margin-top:22px}
+@media(max-width:560px){header{flex-wrap:wrap;gap:8px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{margin-left:0}}
+.mq-label{color:var(--accent);font-weight:700;font-size:14px;margin:0 0 6px}
+.audiences,.pillars{margin:56px 0 8px;text-align:center}
+.ab-mission{font-size:clamp(20px,3.2vw,26px);line-height:1.4;font-weight:600;max-width:680px;margin:0 auto 28px}
+.ab-grid,.pgrid{display:grid;gap:14px;text-align:left;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ab-grid .tag,.pgrid .tag,.vpick .tag{color:var(--accent);font-weight:700;font-size:13px;margin:0 0 4px}
+.ab-grid .card p:not(.tag),.pgrid .card p:not(.tag){color:var(--muted);font-size:15px;margin:0}
+.ab-grid h3,.pgrid h3{margin:0 0 6px}
+.center{text-align:center;justify-content:center}
+.grid.pro{margin:28px 0 8px}
+.grid.pro{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
