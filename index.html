@@ -1,119 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renuo: AI Fitness Coach that adapts to your day</title>
-<meta name="description" content="Renuo is an adaptive AI fitness, nutrition and daily planning coach for iPhone: training and meal plans that adjust to your sleep, recovery and schedule.">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header>
-<a class="brand" href="/"><img src="/icon.png" alt="">Renuo</a>
-<nav><a href="/guide/">Guide</a><a href="/support.html">Support</a><a href="/give.html">Give</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-</header>
-<main>
-<section class="hero">
-<img class="hero-icon" src="/icon.png" alt="Renuo app icon: a sword in an anvil">
-<p class="eyebrow">Coming soon to iPhone &middot; Private by design</p>
-<h1>Your plan breaks the second life gets busy. Renuo bends with it.</h1>
-<p class="subtitle">Renew spirit, mind &amp; body</p>
-<p class="lede">Renuo is an adaptive AI coach for your training, meals and day. It reads your sleep and recovery, adjusts your workouts and macros in one tap, and keeps you moving forward without guilt, ads or a Renuo account. Choose to add Scripture-grounded encouragement and a full King James Bible, because lasting change takes spirit, mind and body together.</p>
-<!-- At launch: replace the badge span with Apple's official "Download on the App Store" badge linking to the App Store page. -->
-<div class="hero-links"><span class="badge">Coming soon to the App Store</span><a class="button" href="#day">See how it adapts</a></div>
-<p class="micro">Free on iPhone. No account required. <a href="https://www.instagram.com/getrenuo/" rel="me">Follow @getrenuo</a> to hear the day it launches.</p>
-</section>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renuo: AI fitness coach for spirit, mind and body</title>
+<meta name="description" content="Renuo is an iPhone fitness coach that plans your training, meals and recovery around your real life. Try it in your browser. Coming soon, free on iPhone.">
+<link rel="canonical" href="https://getrenuo.com/">
+<meta property="og:title" content="Renuo: a coach for your spirit, mind and body">
+<meta property="og:description" content="Try the app in your browser, then watch the film. Coming soon, free on iPhone.">
+<meta property="og:image" content="https://getrenuo.com/day/hero.jpg"><meta property="og:url" content="https://getrenuo.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/try/try.css">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--o:#FF6B2C;--ink:#F7F6FA;--soft:#C9CBDB}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;background:#04060f}
+body{background:#04060f;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:28px;padding:18px 6vw;font-size:16px;font-weight:500}
+nav a:first-child{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.03em;margin-right:auto}
+nav img{width:38px;border-radius:9px;display:block}
+nav a{min-height:44px;display:flex;align-items:center}
+.scene{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;isolation:isolate;display:flex;align-items:center}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.t{width:min(41%,620px);margin-left:7%;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}.wait .t{opacity:0;transform:translateY(18px)}
+.r .t{margin-left:51%;width:min(43%,640px)}
+.up .t{margin-bottom:24vh}
+h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,76px)}h2{font-size:clamp(36px,5vw,76px)}
+.t p{font-size:clamp(17px,1.45vw,21px);line-height:1.45;margin-top:20px;color:#fff;max-width:30em;text-wrap:pretty;text-shadow:0 1px 14px rgba(5,8,25,.5)}
+time{display:block;color:#FF9A6B;font-weight:600;font-size:19px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.go{background:var(--o);color:#000;font-weight:650;border-radius:99px;min-height:54px;padding:0 26px 0 20px;display:inline-flex;gap:11px;align-items:center;font-size:17px}
+.go:hover{background:#ff8450}.acts span{font-weight:500}
+.rail{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:2px;background:rgba(12,14,28,.82);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px;opacity:0;pointer-events:none;transition:opacity .3s}
+.rail.on{opacity:1;pointer-events:auto}.rail a{flex:none;padding:0 17px;min-height:44px;display:flex;align-items:center;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap}
+.rail a:hover{text-decoration:none;background:rgba(255,255,255,.09)}.rail a.on{background:var(--o);color:#000}
+.end{background:linear-gradient(#050b22,#0a1230 30%,#1a1c46 70%,#53356e 92%,#8a4257)}
+.in{max-width:1240px;margin:auto;padding:clamp(72px,10vw,150px) 6vw 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,110px);margin-top:clamp(40px,6vw,80px)}
+.two h3{font-size:clamp(25px,2.6vw,36px);letter-spacing:-.025em;line-height:1.12;font-weight:650}.two p{color:var(--soft);margin-top:12px;max-width:34em}
+.last{text-align:center;padding:clamp(100px,14vw,210px) 6vw clamp(80px,11vw,150px);max-width:none}
+.last img{width:112px;border-radius:26px;margin-bottom:28px}.last .acts{justify-content:center}.last p{font-size:20px;margin-top:16px}
+footer{background:#170b17;color:#d9ccd6;font-size:15px;padding:40px 6vw 110px}
+footer div{max-width:1240px;margin:auto}footer nav{position:static;padding:0 0 22px;gap:8px 26px;flex-wrap:wrap}footer nav a:first-child{font-size:16px;font-weight:500;letter-spacing:0;margin:0}
+footer p+p{margin-top:10px}
+dialog{border:0;padding:0;background:#000;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;color:#fff}
+dialog video{width:100%;height:100%;object-fit:contain;display:block}
+dialog button{position:absolute;top:18px;right:18px;z-index:2;background:rgba(30,32,46,.9);border-radius:99px;min-height:46px;padding:0 20px;font-weight:600}
+@media(max-width:1000px){.rail{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;justify-content:flex-start}}
+@media(max-aspect-ratio:1/1){
+.scene{align-items:flex-start;height:177.8vw;max-height:none;min-height:0}.hero{height:177.8vw}
+.scene .t{margin:9vw 7vw 0;width:auto;text-align:center;flex:1}.hero .t{margin-top:19vw}
+.t p{font-size:16.5px;margin-top:9px;color:#fff}h1{font-size:8.3vw}h2{font-size:8vw}time{margin-bottom:4px;font-size:16px}
+.t p.x{display:none}.acts{justify-content:center;margin-top:14px;gap:8px 16px}.hero .acts span{display:none}.go{min-height:48px;font-size:16px}
+.mcap{display:block!important;text-align:center;padding:22px 8vw 34px;background:#050817;color:var(--soft)}
+nav{gap:18px;padding:10px 6vw}.hidem{display:none}
+.rail{bottom:12px;padding:4px}.rail a{padding:0 11px;font-size:14px}
+.two{grid-template-columns:1fr}}
+.mcap{display:none}.mc{position:absolute;left:7%;bottom:86px;font-size:13px;line-height:1.5;color:#C4C7D2}@media(max-aspect-ratio:1/1){.mc{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail,.t{transition:none!important}}
+.ln{color:#fff;font-weight:600;min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.try{background:linear-gradient(#050817,#0b1230 45%,#1a1c46);overflow:clip}
+.tw{max-width:1320px;margin:auto;padding:clamp(72px,8vw,120px) 6vw;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,7vw,110px);align-items:center}
+.lead{color:var(--soft);font-size:19px;margin-top:18px;max-width:32em}
+.sw{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}.sw>span,.tg{font-weight:600;font-size:16px}
+.two2{display:inline-flex;background:rgba(255,255,255,.1);border-radius:99px;padding:4px;margin-left:12px}.two2 button{min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px}.two2 [aria-pressed=true]{background:#fff;color:#0b1230}
+.tg{display:inline-flex;align-items:center;gap:12px;min-height:44px}.tg i{width:54px;height:32px;border-radius:16px;background:#5b5e78;position:relative;transition:background .2s}.tg i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}.tg[aria-checked=true] i{background:#F2C14E}.tg[aria-checked=true] i:after{transform:translateX(22px)}
+.jobs{margin-top:28px;border-top:1px solid rgba(255,255,255,.16)}.jobs button{display:flex;width:100%;align-items:center;gap:16px;min-height:52px;padding:8px 6px;text-align:left;font-weight:550;font-size:18px;border-bottom:1px solid rgba(255,255,255,.16)}.jobs button:hover{background:rgba(255,255,255,.07)}
+.jobs i{width:24px;height:24px;border-radius:50%;border:2px solid #8d91b3;flex:none;display:flex;align-items:center;justify-content:center}.jobs svg{display:none}.jobs .did i{background:#34D27A;border-color:#34D27A}.jobs .did svg{display:block}.jobs em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:#F2C14E}
+.st{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:16px;color:var(--soft);font-size:15px;min-height:44px}.st button{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:#fff}
+.gal{background:#050817;padding:clamp(80px,9vw,140px) 0}.gh{max-width:1320px;margin:auto;padding:0 6vw}.fl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:30px -6vw 0;padding:4px 6vw}.fl button{flex:none;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.28);font-weight:600;font-size:16px;white-space:nowrap}.fl [aria-pressed=true]{background:#fff;color:#050817;border-color:#fff}
+.tr{display:flex;gap:clamp(20px,2.6vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px max(6vw,calc(50vw - 560px)) 10px;overscroll-behavior-x:contain}.tr:focus-visible{outline-offset:-4px}
+.tr figure{flex:0 0 clamp(236px,21vw,290px);scroll-snap-align:center}.tr .ph{border-radius:42px;padding:7px;background:linear-gradient(145deg,#62636d,#24252b 35%,#17181c);box-shadow:0 20px 50px rgba(0,0,0,.5)}.tr img{display:block;width:100%;height:auto;aspect-ratio:603/1311;object-fit:cover;object-position:top;border-radius:35px;background:#000}
+.tr figcaption{margin-top:20px;font-size:16px;line-height:1.45;color:var(--soft)}.tr b{display:block;color:#fff;font-size:20px;letter-spacing:-.02em;margin-bottom:4px;line-height:1.2}.tr u{text-decoration:none;color:#F2C14E;font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.ar{display:flex;gap:10px;justify-content:center;margin-top:26px}.ar button{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}.ar button:hover{background:rgba(255,255,255,.22)}.ar button:disabled{opacity:.35;cursor:default}
+.fine{color:var(--soft);font-size:15px;max-width:60em;margin-top:34px}
+@media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr);justify-items:center;padding:72px 5vw}.tw>div:first-child{width:100%}.jobs button{font-size:17px}}
+</style></head><body><header class="scene hero" id="top">
+<nav aria-label="Main"><a href="#top"><img src="/icon.png" alt="">Renuo</a><a href="/guide/">Guide</a><a href="/support.html" class="hidem">Support</a><a href="/give.html">Give</a></nav>
+<video data-v="hero" muted playsinline loop autoplay aria-label="Renuo on an iPhone as the sky turns from dawn to night"></video>
+<div class="t"><h1>A coach for your spirit, mind and body.</h1><p class="x">For the first-timer, the busy parent, the athlete chasing a time, and anyone who wants to grow in faith. One day, one app.</p>
+<div class="acts"><button class="go" id="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.500.86l12.500-7.500a1 1 0 0 0 0-1.720L8.500 3.640A1 1 0 0 0 7 4.500z"/></svg>Watch the film, 2 min</button><a class="ln" href="#try">Try the app now</a></div></div></header>
+<main><section class="try" id="try"><div class="tw"><div><h2>Go on, take it for a spin.</h2><p class="lead">This iPhone works. Tap it, swipe between tabs, or pick something below and watch the app respond.</p>
+<div class="sw"><span>How did you sleep?<span class="two2"><button type="button" data-slept="good" aria-pressed="true">Well</button><button type="button" data-slept="bad" aria-pressed="false">Badly</button></span></span>
+<button type="button" class="tg" id="faith" role="switch" aria-checked="true"><i></i>Spiritual Resilience</button></div>
+<div class="jobs" id="jobs"><button type="button" data-j="sleep"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Sleep badly, then see what your coach says</button><button type="button" data-j="coach"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Tell your coach your day fell apart</button><button type="button" data-j="lift"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Finish a workout and earn a medal</button><button type="button" data-j="build"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Build your own workout</button><button type="button" data-j="food"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Eat for a long run day</button><button type="button" data-j="ghost"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Fly over a run, then race your ghost<em>Coming next</em></button><button type="button" data-j="breathe"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Breathe a verse</button><button type="button" data-j="bible"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Highlight a verse in the Bible</button><button type="button" data-j="sabbath"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Keep a Sabbath</button><button type="button" data-j="line"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Write one line tonight</button></div>
+<div class="st"><span id="count" role="status"></span><button type="button" id="again">Start fresh</button></div></div>
+<div id="dev"><div class="shell"><div id="app" role="region" aria-label="Try Renuo, an interactive sample"></div></div></div></div>
+<div class="gh"><p class="fine" style="margin:0;padding-bottom:60px">A sample with made-up data. The coach’s answers here are written ahead, and nothing you type or tap is saved or sent. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>.</p></div></section>
+<div id="ch"></div>
+<section class="gal" id="screens"><div class="gh"><h2>Everything in one app</h2><p class="lead">Swipe through real screens from Renuo.</p><div class="fl" id="fl"><button type="button" data-g="0" aria-pressed="true">Mornings</button><button type="button" data-g="1" aria-pressed="false">Training</button><button type="button" data-g="2" aria-pressed="false">Coach</button><button type="button" data-g="3" aria-pressed="false">Food</button><button type="button" data-g="4" aria-pressed="false">Progress</button><button type="button" data-g="5" aria-pressed="false">Spirit</button><button type="button" data-g="6" aria-pressed="false">Coming next</button></div></div><div class="tr" id="tr" tabindex="0" role="region" aria-label="App screens, swipe or use the arrow keys"><figure data-g="0"><div class="ph"><img src="/shots/today.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Your whole day on one screen"></div><figcaption><b>Your whole day on one screen</b>Training, food, water and habits, with what to do next at the top.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/week.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: A week that fits your life"></div><figcaption><b>A week that fits your life</b>Move it, shorten it or swap it. The rest of the week adjusts.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/ex-workout-day.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: Every workout, step by step"></div><figcaption><b>Every workout, step by step</b>Sets, reps and why it’s there.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/ex-browser.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: A full exercise library"></div><figcaption><b>A full exercise library</b>Filter by the equipment you have and your level.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/ex-goblet-squat-end.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: See how every move is done"></div><figcaption><b>See how every move is done</b>A 3D figure you can slow down or turn, with the working muscles lit.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/ex-deadlift-start.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: Start and finish positions"></div><figcaption><b>Start and finish positions</b>Learn the setup before you pick up the weight.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/ex-pull-up-end.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: From first try to advanced"></div><figcaption><b>From first try to advanced</b>Each move shows its level and the muscles it works.</figcaption></figure>
+<figure data-g="1"><div class="ph"><img src="/shots/ghost-run.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Race your own best"></div><figcaption><b>Race your own best</b>Replay a run against the fastest you’ve done it.</figcaption></figure>
+<figure data-g="2"><div class="ph"><img src="/shots/coach.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Ask it anything about your day"></div><figcaption><b>Ask it anything about your day</b>Sore, busy or hungry. It answers, and changes wait for your yes.</figcaption></figure>
+<figure data-g="3"><div class="ph"><img src="/shots/snap-a-meal.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Snap a meal"></div><figcaption><b>Snap a meal</b>Your iPhone lists what’s on the plate. You check it before it counts.</figcaption></figure>
+<figure data-g="3"><div class="ph"><img src="/shots/recipe-book.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Your regulars, one tap away"></div><figcaption><b>Your regulars, one tap away</b>Meals you eat often are saved and ready to log.</figcaption></figure>
+<figure data-g="4"><div class="ph"><img src="/shots/progress.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Your week, wrapped"></div><figcaption><b>Your week, wrapped</b>Records, trophies and streaks that show the work adding up.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/spirit-word-for-this-morning.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: A word for this morning"></div><figcaption><b>A word for this morning</b>A King James verse with one small step each for body, mind and spirit.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/spirit-breath-prayer.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: Breathe it"></div><figcaption><b>Breathe it</b>Turn the verse into a slow breath prayer.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/spirit-sabbath.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: Keep a Sabbath"></div><figcaption><b>Keep a Sabbath</b>Pick your day. The rings and targets step back.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/spirit-one-line-tonight.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: One line tonight"></div><figcaption><b>One line tonight</b>A thank you or something hard. It stays on your iPhone, and no AI reads it.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/spirit-remember.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: See how far you’ve come"></div><figcaption><b>See how far you’ve come</b>Your own words come back on a day like the one you wrote them on.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/spirit-learn-it-on-the-run.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: Learn a verse"></div><figcaption><b>Learn a verse</b>A few more words disappear each time, until you know it.</figcaption></figure>
+<figure data-g="5"><div class="ph"><img src="/shots/bible.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: The King James Bible"></div><figcaption><b>The King James Bible</b>The full text, with highlights and search.</figcaption></figure>
+<figure data-g="6"><div class="ph"><img src="/shots/run-map.webp" width="640" height="1395" loading="lazy" alt="Renuo screen: See every street you ran"></div><figcaption><u>Design, coming in a later update</u><b>See every street you ran</b>A dark 3D map with three moments your coach picked out.</figcaption></figure>
+</div><div class="ar"><button type="button" id="pv" aria-label="Previous screens"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="nx" aria-label="Next screens"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="gh"><p class="fine">Screens use sample data. Renuo isn’t out yet, and some of what you see here arrives in the first updates after launch.</p></div></section>
+<section class="end"><div class="in"><h2>Wherever you’re starting from</h2><div class="two">
+<div><h3>You don’t know where to start</h3><p>Answer a few questions and get a plan that fits your week, your equipment and your level. Each day tells you what to do.</p></div>
+<div><h3>You can’t find the time</h3><p>Say what changed and your plan moves with you. Your meals, shopping list and prep for the week are planned too.</p></div>
+<div><h3>You want to be faster and stronger</h3><p>Running and lifting in one plan, with every set logged, next weights suggested and your records kept.</p></div>
+<div><h3>You want to grow in your faith</h3><p>A daily verse, a full King James Bible, a 30-day reading plan and a Sabbath that keeps your day of rest clear. No AI picks, explains or reads scripture. It’s off until you turn it on.</p></div>
+<div><h3>You want a coach, not a chatbot</h3><p>Hear your morning in a natural voice made on your iPhone. Ask for a change in plain words and approve it with a tap.</p></div>
+<div><h3>Private by design</h3><p>No Renuo account and no ads. Your plan, logs and health data stay on your iPhone unless you connect a service or share something yourself.</p></div></div></div>
+<div class="last"><img src="/icon.png" alt="Renuo app icon"><h2>Renew spirit, mind &amp; body</h2><p>Free on iPhone. Coming soon to the App Store.</p><!-- At launch: swap the button for Apple's official App Store badge and link. --><div class="acts"><a class="go" style="padding:0 26px" href="https://www.instagram.com/getrenuo/" rel="me">Follow for launch day</a><button class="ln" id="play2">Watch the film</button><a class="ln" href="#try">Try the app again</a></div></div></section>
+</main><footer><div><nav aria-label="Footer"><a href="/guide/">Guide</a><a href="/support.html">Support</a><a href="/give.html">Give</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://www.instagram.com/getrenuo/">Instagram</a></nav>
+<p>For healthy adults 18 and over. Renuo is not medical advice.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a>.</p><p>© 2026 Renuo Labs LLC</p></div></footer>
+<div class="rail" id="rail" role="navigation" aria-label="Moments in the day"></div>
+<dialog id="film" aria-label="The Renuo film"><button id="shut">Close</button><video id="fv" controls playsinline preload="none"></video></dialog>
+<script>{
+const $=i=>document.getElementById(i),tall=matchMedia('(max-aspect-ratio:1/1)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=[['spirit','5:12 AM','Spirit','Start with something bigger than a workout.','Turn on Spiritual Resilience for a King James verse that fits your day, and a breath prayer to begin it. It’s optional.','r up'],
+['plan','5:13 AM','Plan','Never wonder what to do next.','New to this or training for a race, you open one screen and see today’s work. Tap to start it or change it.','up'],
+['coach','5:15 AM','Coach','Life moves. Your plan moves with it.','Tell your coach in your own words. The session moves, and one tap undoes it.','r up'],
+['create','12:32 PM','Create','Pick the moves. Renuo does the math.','Choose the exercises. Renuo fills in sets, reps and weights, and you can change any of them.','up'],
+['food','12:40 PM','Food','Eat for your goal, and for today’s work.','Calories start from your goal and rise on hard and long days.','r up'],
+['watch','5:48 PM','Watch','Start on your wrist. Your phone keeps up.','Start today’s session on Apple Watch. Your iPhone follows along, and your summary is waiting when you open Renuo.','r'],
+['summary','6:34 PM','Summary','Proof you’re getting stronger.','Your time, your sets, what you lifted, and a medal when you beat your best.',''],
+['run','Saturday, 6:15 AM','Run','See every street you ran.','Your route on a dark 3D city, with three moments your coach picked out. Swipe a note and the map flies there.','up'],
+['ghost','Saturday, 6:15 AM','Race','Race the best you’ve ever been.','Replay a run against your own best on the same route, mile by mile.','up'],
+['metrics','9:41 PM','Metrics','End the day knowing.','Sleep, resting heart rate, HRV and breathing, each shown against your own usual range.','r'],
+['night','9:44 PM','Night','And end it grateful.','One line to God about today. It stays on your iPhone, and no AI reads it.','']];
+$('ch').innerHTML=C.map(c=>`<section class="scene ${c[5]}" id="${c[0]}"><video data-v="${c[0]}" muted playsinline preload="metadata" aria-label="${c[2]} screen in Renuo"></video><div class="t"><time>${c[1]}</time><h2>${c[3]}</h2><p class="x">${c[4]}</p></div>${c[0]==='run'||c[0]==='ghost'?'<p class="mc">New run map, coming in the next update.<br>Map data © OpenStreetMap contributors, Overture Maps Foundation</p>':''}</section><p class="mcap">${c[4]}</p>`).join('');
+$('rail').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[2]}</a>`).join('');
+const V=[...document.querySelectorAll('[data-v]')];
+const src=()=>V.forEach(v=>{const n='/day/'+v.dataset.v+(tall.matches?'-tall':'');v.poster=n+'.jpg';v.src=n+'.mp4'});src();tall.addEventListener('change',()=>{src();V.forEach(v=>v.on&&go(v))});
+const T0={spirit:4,plan:3.1,coach:3.5,create:1.6,food:4,watch:3.3,summary:2.8,run:4.2,ghost:.95,metrics:2.7,night:1.3}; // the headline comes in once the camera settles
+const show=v=>v.parentNode.classList.remove('wait');
+const go=v=>{if(calm)return;const t=T0[v.dataset.v];if(t){v.currentTime=.9;v.parentNode.classList.add('wait');clearTimeout(v.tm);v.tm=setTimeout(()=>show(v),4000)}v.play().catch(()=>show(v))};
+V.forEach(v=>v.addEventListener('timeupdate',()=>{if(v.currentTime>=(T0[v.dataset.v]||0))show(v)}));if(calm){V.forEach(v=>{v.autoplay=false;v.controls=true})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.on=e.isIntersecting;if(v.on){go(v)}else v.pause()}),{threshold:.4});V.forEach(v=>io.observe(v));
+const mark=()=>{const m=innerHeight/2;let on=-1;C.forEach((c,i)=>{const r=$(c[0]).getBoundingClientRect();if(r.top<m&&r.bottom>-80)on=i});const e=$('metrics').getBoundingClientRect();$('rail').classList.toggle('on',on>=0&&e.bottom>m*.6);[...$('rail').children].forEach((a,i)=>a.classList.toggle('on',i===on));const q=$('rail'),w=q.children[on];if(w&&q.scrollWidth>q.clientWidth)q.scrollTo({left:w.offsetLeft-q.clientWidth/2+w.offsetWidth/2,behavior:'smooth'})};addEventListener('scroll',mark,{passive:true});mark();
+const f=$('film'),fv=$('fv');const open=n=>{fv.src='/film/renuo-film'+(tall.matches?'-tall':'')+'.mp4';f.showModal();V.forEach(v=>v.pause());fv.play().catch(()=>{})};$('play').onclick=$('play2').onclick=()=>open('film');$('shut').onclick=()=>f.close();f.addEventListener('close',()=>{fv.pause();V.forEach(v=>v.on&&go(v))});fv.onended=()=>f.close();
 
-<div class="film"><video src="/film/renuo-overview.mp4" poster="/film/renuo-overview-poster.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Renuo in 30 seconds: Today, the coach, Snap a meal, Race your ghost and the Bible reader, with made-up sample data"></video></div>
-
-<section class="audiences">
-<p class="mq-label">Our mission</p>
-<p class="ab-mission">To equip everyday athletes and believers to build unshakable resilience in spirit, mind and body, combining adaptive AI training, nutrition and scheduling with faith-anchored discipline for every season of life.</p>
-<div class="ab-grid">
-<div class="card"><p class="tag">For athletes</p><h3>Train smarter, not just harder</h3><p>Marathon prep, strength or everyday health, with a plan that reads your recovery and bends around your schedule. Records, trophies and streaks keep you coming back.</p></div>
-<div class="card"><p class="tag">For believers</p><h3>Steward the body you&rsquo;ve been given</h3><p>Turn on Scripture-grounded encouragement, a verse of the day tied to your training and a full King James Bible. Grit and gratitude that outlast motivation.</p></div>
-</div>
-<p class="micro center">Most of us are both. Use as much or as little of the faith features as you like.</p>
-</section>
-
-<h2>Built for real days, not perfect weeks</h2>
-<div class="compare">
-<div class="card"><p class="tag">Static plans</p><p>You sleep five hours, miss a lift, feel behind and quit by Thursday.</p></div>
-<div class="card accent"><p class="tag">Renuo</p><p>Tell your coach you&rsquo;re beat or short on time. It reads your recovery, eases today&rsquo;s session, adjusts your fuel and protects your momentum. One tap applies it.</p></div>
-</div>
-
-<h2 id="day">What one real Tuesday looks like</h2>
-<ol class="steps">
-<li><span class="time">6:45 AM</span><h3>Low sleep, smart pivot</h3><p>Renuo sees a rough night in Apple Health and suggests an easier session instead of burning you out. One tap applies it.</p></li>
-<li><span class="time">12:30 PM</span><h3>Lunch logged by talking</h3><p>You say &ldquo;grilled chicken bowl with rice and avocado.&rdquo; Foods found in USDA and Open Food Facts save right away, with Undo if you want to tweak a portion.</p></li>
-<li><span class="time">5:15 PM</span><h3>The meeting runs late</h3><p>Tell your coach you only have 25 minutes, or tap &ldquo;Can&rsquo;t do this one?&rdquo;, and it reshapes the workout to fit your clock and your gear.</p></li>
-<li><span class="time">9:30 PM</span><h3>Wind down, if you choose</h3><p>A short verse and reflection tied to today&rsquo;s training, then a nudge toward bed so tomorrow starts strong.</p></li>
-</ol>
-
-<div class="shots" role="list" aria-label="Screens from the app">
-<figure role="listitem"><img src="/screens/today.png" width="600" height="1157" loading="lazy" alt="Today: an easy 30-minute run marked done, fuel and water rings, and a How did it go? button"><figcaption>Your day, planned</figcaption></figure>
-<figure role="listitem"><img src="/screens/coach.png" width="600" height="1157" loading="lazy" alt="Coach chat: asked about heavy legs, the coach says to keep today's 30-minute easy run and focus on fuel and recovery"><figcaption>Ask your coach anything</figcaption></figure>
-<figure role="listitem"><img src="/screens/week.png" width="600" height="1157" loading="lazy" alt="Plan: this week's runs, strength and rest days, with today's easy run done"><figcaption>A week that fits your life</figcaption></figure>
-<figure role="listitem"><img src="/screens/progress.png" width="600" height="1157" loading="lazy" alt="Progress: trophies earned and your week wrapped, with four new records"><figcaption>Records and trophies</figcaption></figure>
-<figure role="listitem"><img src="/screens/bible.png" width="600" height="1157" loading="lazy" alt="Bible reader: 1 Corinthians 9:24-27 highlighted in the King James Version, so run, that ye may obtain"><figcaption>Scripture, if you choose</figcaption></figure>
-</div>
-
-<h2>Everything your day needs, in one coach</h2>
-<div class="grid two">
-<div class="card"><h3>Workouts that fit today</h3><p>Marathon prep, strength, body recomposition or everyday health, matched to your schedule and equipment. Renuo reads sleep, heart rate variability and resting heart rate from Apple Health, only with your permission. Sore or slammed? Move a session or swap an exercise in one tap.</p></div>
-<div class="card"><h3>Log a meal just by talking</h3><p>No more hunting through databases. Tell Renuo what you ate, or snap a photo. Your calorie and macro targets shift with your training: more fuel on big days, simpler targets on recovery days, and a safe floor it never goes below.</p></div>
-<div class="card"><h3>Grit that outlasts motivation</h3><p>Inspired by the biblical call to care for spirit, soul and body, Renuo can weave short Scripture-grounded reflections into your day to build consistency and gratitude, not guilt. Completely optional: turn it on during setup or any time in Settings.</p></div>
-<div class="card"><h3>Your health data stays yours</h3><p>No Renuo account, no Renuo servers, no ads, and your data is never sold. The coach runs free on your iPhone with Apple Intelligence, or Renuo&rsquo;s built-in coach on older iPhones.</p></div>
-</div>
-
-<h2>A Bible you can page through</h2>
-<div class="feature">
-<div class="phone"><video src="/screens/bible-page-turn.mp4" poster="/screens/bible-page-turn-poster.jpg" width="506" height="1100" autoplay muted loop playsinline preload="metadata" aria-label="The Bible reader turning pages in 1 Corinthians 9 to verses 24 to 27, highlighted"></video></div>
-<div><h3>The King James Version, built in</h3><p class="muted">A full King James Version Bible reader, with real page turns, highlights in four colours and search by word, phrase or reference. Plus a verse of the day tied to your training and a 30-day reading plan. Add it in during setup, or any time in Settings.</p>
-<img class="still" src="/screens/bible.png" width="600" height="1157" loading="lazy" alt="Bible reader: 1 Corinthians 9:24-27 highlighted in the King James Version, so run, that ye may obtain"></div>
-</div>
-
-<h2>Renuo Pro <span class="pill">Coming soon</span></h2>
-<p class="muted">More for the athletes who want it. Everything you get at launch stays free, for good.</p>
-<div class="feature">
-<div class="phone"><video src="/screens/ghost-run.mp4" poster="/screens/ghost-run-poster.jpg" width="506" height="1100" autoplay muted loop playsinline preload="metadata" aria-label="A run replayed against its ghost: the slider travels along the route while the gap grows"></video></div>
-<div><h3>Race your ghost</h3><p class="muted">Replay a route against your last time or your best on it. Scrub along the run to see where you gained and lost, mile by mile.</p>
-<img class="still" src="/screens/ghost-run.png" width="600" height="1157" loading="lazy" alt="Race your ghost: you beat your best on this route by 2 minutes 15 seconds, gaining time every mile"></div>
-</div>
-<div class="feature">
-<img class="phone-still" src="/screens/snap-a-meal.png" width="600" height="1157" loading="lazy" alt="Snap a meal: a photo of oatmeal with berries, read on the iPhone as 1 cup oatmeal, 3 blackberries, 1 raspberry and 1 tablespoon flax seeds">
-<div><h3>Snap a meal</h3><p class="muted">Take or choose a photo of your plate. Your iPhone lists the foods in it, and you check each food and amount before anything is logged. The photo is read on your iPhone and never leaves it, unless you use your own AI key and agree to send meal photos.</p>
-<img class="still" src="/screens/recipe-book.png" width="600" height="1157" loading="lazy" alt="Recipe book: grilled chicken salad, spaghetti bolognese and grilled salmon with rice, each with its photo and calories"></div>
-</div>
-<div class="grid pro">
-<div class="card"><h3>Weekly Wrapped</h3><p>Every Monday, last week in one swipeable recap: your minutes, records, trophies and highlights.</p></div>
-<div class="card"><h3>Weekly quests</h3><p>Three fresh quests every Monday that fit your plan, so there&rsquo;s always a reason to show up.</p></div>
-<div class="card"><h3>Full record history</h3><p>Every personal best you&rsquo;ve set, run and lift, with the date and the workout it came from.</p></div>
-<div class="card"><h3>Live Activities and more widgets</h3><p>Keep today&rsquo;s session and progress on your Lock Screen and Home Screen, at a glance.</p></div>
-</div>
-
-<h2>Private by design</h2>
-<div class="grid">
-<div class="card"><h3>Works out of the box</h3><p>The coach runs free on your iPhone with Apple Intelligence on supported iPhones. Older iPhones get Renuo&rsquo;s built-in coach. No account, no ads.</p></div>
-<div class="card"><h3>Your own AI key (optional)</h3><p>Prefer Claude, ChatGPT, Gemini or another compatible service? Add your own key. It&rsquo;s stored in your iPhone&rsquo;s Keychain and sent only to that provider, never to us. <a href="/privacy.html">What&rsquo;s sent</a></p></div>
-<div class="card"><h3>Your data, your call</h3><p>Your plan, logs and Health data stay on your device unless you add your own AI key. Save a backup file any time, or delete the app to remove it.</p></div>
-</div>
-
-<section class="final">
-<p class="closing">Train with purpose. Fuel with wisdom. Walk in resilience.</p>
-<p class="muted">Be among the first to download Renuo on the App Store: free, private by design, and built for healthy adults 18 and over.</p>
-<div class="hero-links"><span class="badge">Coming soon to the App Store</span><a class="button" href="https://www.instagram.com/getrenuo/">Follow for launch day</a></div>
-<p class="micro">No account required &middot; Back up or delete any time &middot; Zero ads</p>
-
-</section>
-<p class="note">For healthy adults 18 and over. Renuo is not medical advice; talk to your doctor before starting a new exercise or nutrition program.</p>
-</main>
-<footer>
-<p>&copy; 2026 Renuo Labs LLC &middot; <a href="/guide/">Guide</a> &middot; <a href="/give.html">Give</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/support.html">Support</a> &middot; <a href="https://www.instagram.com/getrenuo/" rel="me">Instagram</a> &middot; <a href="mailto:support@getrenuo.com">support@getrenuo.com</a></p>
-<p>Renuo is a wellness app, not medical care. Apple, iPhone, Apple Watch and Apple Health are trademarks of Apple Inc.</p>
-</footer>
-<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video[autoplay]").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true});</script>
-</body>
-</html>
+// the try-it iPhone fits the window
+const dv=$('dev'),fit=()=>dv.style.setProperty('--k',Math.min(1,Math.max(.62,(innerHeight-(innerWidth>900?70:24))/902),(document.documentElement.clientWidth*.92)/430).toFixed(3));fit();addEventListener('resize',fit);
+// the screen gallery
+const tr=$('tr'),fig=[...tr.children],step=d=>{const w=fig[1].offsetLeft-fig[0].offsetLeft;tr.scrollBy({left:d*w*Math.max(1,Math.floor(tr.clientWidth/w)-1),behavior:calm?'auto':'smooth'})};
+$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);
+const mid=f=>f.offsetLeft+f.offsetWidth/2-tr.clientWidth/2;
+$('fl').onclick=e=>{const b=e.target.closest('button');if(b)tr.scrollTo({left:mid(fig.find(f=>f.dataset.g===b.dataset.g)),behavior:calm?'auto':'smooth'})};
+const gm=()=>{const x=tr.scrollLeft,end=x>=tr.scrollWidth-tr.clientWidth-4;let n=0;fig.forEach((f,i)=>{if(Math.abs(mid(f)-x)<Math.abs(mid(fig[n])-x))n=i});if(x<4)n=0;if(end)n=fig.length-1;$('pv').disabled=x<4;$('nx').disabled=end;[...$('fl').children].forEach(b=>{const on=b.dataset.g===fig[n].dataset.g;if(on&&b.getAttribute('aria-pressed')!=='true'){const q=$('fl');q.scrollTo({left:b.offsetLeft-q.clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'})}b.setAttribute('aria-pressed',on)})};
+tr.addEventListener('scroll',gm,{passive:true});gm();
+}</script><script src="/try/try.js" defer></script></body></html>
