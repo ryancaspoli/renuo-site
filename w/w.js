@@ -42,12 +42,14 @@
     const code = location.hash.slice(1), w = read(code), open = $('open');
     open.hidden = !(w && ios); open.removeAttribute('href');
     if (w) open.href = 'renuo://workout/' + code;
-    $('card').hidden = !w; $('stats').replaceChildren(); $('moves').replaceChildren(); $('moves').hidden = $('rec').hidden = true;
+    $('card').hidden = !w; $('stats').replaceChildren(); $('moves').replaceChildren(); $('moves').hidden = $('rec').hidden = $('src').hidden = true;
     const name = w ? text(w.n, 30) : '';
     $('head').textContent = name ? `${name} sent you a workout` : 'A friend sent you a workout';
     $('lead').textContent = w ? (ios ? 'If you have Renuo, open it there.' : 'To open it in Renuo, use this link on an iPhone.') : 'This link doesn’t hold a workout we can show. Ask your friend to send it again.';
     if (!w) return;
     $('title').textContent = text(w.t, 80); $('when').textContent = when(w.d);
+    // The watch that recorded it. Garmin asks for its name beside its data; anything else in this field is left out.
+    const src = text(w.c, 40); if (src.includes('Garmin')) { $('src').textContent = src; $('src').hidden = false; }
     const m = Math.round(num(w.m, 6000)), x = num(w.x, 2e6), k = Math.round(num(w.k, 30000)), h = Math.round(num(w.h, 260));
     const stat = (n, v) => { const d = document.createElement('div'); add(d, 'dt', n); add(d, 'dd', v); $('stats').append(d); };
     if (m) stat('Time', m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
