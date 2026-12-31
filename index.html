@@ -1,163 +1,312 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Renuo: AI fitness coach for spirit, mind and body</title>
-<meta name="description" content="Renuo is an iPhone fitness coach that plans your training, meals and recovery around your real life. Try it in your browser. Coming soon, free on iPhone.">
+<meta name="description" content="Renuo is an iPhone fitness coach that plans your training, meals and recovery around your real life. Coming soon, free on iPhone.">
 <link rel="canonical" href="https://getrenuo.com/">
-<meta property="og:title" content="Renuo: a coach for your spirit, mind and body">
-<meta property="og:description" content="Try the app in your browser, then watch the film. Coming soon, free on iPhone.">
-<meta property="og:image" content="https://getrenuo.com/day/hero.jpg"><meta property="og:url" content="https://getrenuo.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Renuo: training that bends with your day"><meta property="og:description" content="AI coaching for body, mind and, if you want it, spirit. Coming soon, free on iPhone.">
+<meta property="og:image" content="https://getrenuo.com/h/share.jpg"><meta property="og:url" content="https://getrenuo.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/try/try.css">
+<link rel="preload" href="/h/img/r-today.webp" as="image" fetchpriority="high"><link rel="preload" href="/h/img/iphone-18-pro-max.webp" as="image">
 <style>
+#dev{position:relative;width:calc(430px*var(--k,1));height:calc(902px*var(--k,1));flex:none}#dev>.shell{position:absolute;left:0;top:0;width:430px;height:902px;transform:scale(var(--k,1));transform-origin:0 0;padding:14px}#app{position:relative;width:402px;height:874px;border-radius:56px;overflow:hidden;overflow:clip;background:#000;isolation:isolate}
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--o:#FF6B2C;--ink:#F7F6FA;--soft:#C9CBDB}
+:root{--o:#FF6B2C;--ol:#FF9A6B;--ink:#F5F5F7;--soft:#A1A1A6;--tile:#161617;--line:#333336;--paper:#F4ECDC;--ease:cubic-bezier(.3,.1,.1,1);--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth;background:#04060f}
-body{background:#04060f;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:28px;padding:18px 6vw;font-size:16px;font-weight:500}
-nav a:first-child{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.03em;margin-right:auto}
-nav img{width:38px;border-radius:9px;display:block}
-nav a{min-height:44px;display:flex;align-items:center}
-.scene{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;isolation:isolate;display:flex;align-items:center}
-.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.t{width:min(41%,620px);margin-left:7%;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}.wait .t{opacity:0;transform:translateY(18px)}
-.r .t{margin-left:51%;width:min(43%,640px)}
-.up .t{margin-bottom:24vh}
-h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,76px)}h2{font-size:clamp(36px,5vw,76px)}
-.t p{font-size:clamp(17px,1.45vw,21px);line-height:1.45;margin-top:20px;color:#fff;max-width:30em;text-wrap:pretty;text-shadow:0 1px 14px rgba(5,8,25,.5)}
-time{display:block;color:#FF9A6B;font-weight:600;font-size:19px;margin-bottom:14px;font-variant-numeric:tabular-nums}
-.acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.go{background:var(--o);color:#000;font-weight:650;border-radius:99px;min-height:54px;padding:0 26px 0 20px;display:inline-flex;gap:11px;align-items:center;font-size:17px}
-.go:hover{background:#ff8450}.acts span{font-weight:500}
-.rail{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:2px;background:rgba(12,14,28,.82);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px;opacity:0;pointer-events:none;transition:opacity .3s}
-.rail.on{opacity:1;pointer-events:auto}.rail a{flex:none;padding:0 17px;min-height:44px;display:flex;align-items:center;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap}
-.rail a:hover{text-decoration:none;background:rgba(255,255,255,.09)}.rail a.on{background:var(--o);color:#000}
-.end{background:linear-gradient(#050b22,#0a1230 30%,#1a1c46 70%,#53356e 92%,#8a4257)}
-.in{max-width:1240px;margin:auto;padding:clamp(72px,10vw,150px) 6vw 0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,110px);margin-top:clamp(40px,6vw,80px)}
-.two h3{font-size:clamp(25px,2.6vw,36px);letter-spacing:-.025em;line-height:1.12;font-weight:650}.two p{color:var(--soft);margin-top:12px;max-width:34em}
-.last{text-align:center;padding:clamp(100px,14vw,210px) 6vw clamp(80px,11vw,150px);max-width:none}
-.last img{width:112px;border-radius:26px;margin-bottom:28px}.last .acts{justify-content:center}.last p{font-size:20px;margin-top:16px}
-footer{background:#170b17;color:#d9ccd6;font-size:15px;padding:40px 6vw 110px}
-footer div{max-width:1240px;margin:auto}footer nav{position:static;padding:0 0 22px;gap:8px 26px;flex-wrap:wrap}footer nav a:first-child{font-size:16px;font-weight:500;letter-spacing:0;margin:0}
-footer p+p{margin-top:10px}
-dialog{border:0;padding:0;background:#000;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;color:#fff}
-dialog video{width:100%;height:100%;object-fit:contain;display:block}
-dialog button{position:absolute;top:18px;right:18px;z-index:2;background:rgba(30,32,46,.9);border-radius:99px;min-height:46px;padding:0 20px;font-weight:600}
-@media(max-width:1000px){.rail{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;justify-content:flex-start}}
-@media(max-aspect-ratio:1/1){
-.scene{align-items:flex-start;height:177.8vw;max-height:none;min-height:0}.hero{height:177.8vw}
-.scene .t{margin:9vw 7vw 0;width:auto;text-align:center;flex:1}.hero .t{margin-top:19vw}
-.t p{font-size:16.5px;margin-top:9px;color:#fff}h1{font-size:8.3vw}h2{font-size:8vw}time{margin-bottom:4px;font-size:16px}
-.t p.x{display:none}.acts{justify-content:center;margin-top:14px;gap:8px 16px}.hero .acts span{display:none}.hero .acts{flex-wrap:nowrap;gap:14px}.hero .go{padding:0 18px 0 14px;gap:8px;white-space:nowrap}.hero .ln{white-space:nowrap}.go{min-height:48px;font-size:16px}
-.mcap{display:block!important;text-align:center;padding:22px 8vw 34px;background:#050817;color:var(--soft)}
-nav{gap:18px;padding:10px 6vw}.hidem{display:none}
-.rail{bottom:12px;padding:4px}.rail a{padding:0 11px;font-size:14px}
-.two{grid-template-columns:1fr}}
-.mcap{display:none}.mc{position:absolute;left:7%;bottom:86px;font-size:13px;line-height:1.5;color:#C4C7D2}@media(max-aspect-ratio:1/1){.mc{display:none}}
-@media(max-width:360px){.hero .go,.hero .ln{font-size:14px}.hero .go svg{flex:none;width:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail,.t{transition:none!important}}
-.ln{color:#fff;font-weight:600;min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
-.try{background:linear-gradient(#050817,#0b1230 45%,#1a1c46);overflow:clip}
-.tw{max-width:1320px;margin:auto;padding:clamp(72px,8vw,120px) 6vw;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,7vw,110px);align-items:center}
-.lead{color:var(--soft);font-size:19px;margin-top:18px;max-width:32em}
-.sw{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}.sw>span,.tg{font-weight:600;font-size:16px}
-.two2{display:inline-flex;background:rgba(255,255,255,.1);border-radius:99px;padding:4px;margin-left:12px}.two2 button{min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:15px}.two2 [aria-pressed=true]{background:#fff;color:#0b1230}
-.tg{display:inline-flex;align-items:center;gap:12px;min-height:44px}.tg i{width:54px;height:32px;border-radius:16px;background:#5b5e78;position:relative;transition:background .2s}.tg i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}.tg[aria-checked=true] i{background:#F2C14E}.tg[aria-checked=true] i:after{transform:translateX(22px)}
-.jobs{margin-top:28px;border-top:1px solid rgba(255,255,255,.16)}.jobs button{display:flex;width:100%;align-items:center;gap:16px;min-height:52px;padding:8px 6px;text-align:left;font-weight:550;font-size:18px;border-bottom:1px solid rgba(255,255,255,.16)}.jobs button:hover{background:rgba(255,255,255,.07)}
-.jobs i{width:24px;height:24px;border-radius:50%;border:2px solid #8d91b3;flex:none;display:flex;align-items:center;justify-content:center}.jobs svg{display:none}.jobs .did i{background:#34D27A;border-color:#34D27A}.jobs .did svg{display:block}.jobs em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:#F2C14E}
-.st{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:16px;color:var(--soft);font-size:15px;min-height:44px}.st button{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;color:#fff}
-.gal{background:#050817;padding:clamp(80px,9vw,140px) 0}.gh{max-width:1320px;margin:auto;padding:0 6vw}.fl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:30px -6vw 0;padding:4px 6vw}.fl button{flex:none;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.28);font-weight:600;font-size:16px;white-space:nowrap}.fl [aria-pressed=true]{background:#fff;color:#050817;border-color:#fff}
-.tr{display:flex;gap:clamp(20px,2.6vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px max(6vw,calc(50vw - 560px)) 10px;overscroll-behavior-x:contain}.tr:focus-visible{outline-offset:-4px}
-.tr figure{flex:0 0 clamp(236px,21vw,290px);scroll-snap-align:center}.tr .ph{border-radius:42px;padding:7px;background:linear-gradient(145deg,#62636d,#24252b 35%,#17181c);box-shadow:0 20px 50px rgba(0,0,0,.5)}.tr img{display:block;width:100%;height:auto;aspect-ratio:603/1311;object-fit:cover;object-position:top;border-radius:35px;background:#000}
-.tr figcaption{margin-top:20px;font-size:16px;line-height:1.45;color:var(--soft)}.tr b{display:block;color:#fff;font-size:20px;letter-spacing:-.02em;margin-bottom:4px;line-height:1.2}.tr u{text-decoration:none;color:#F2C14E;font-weight:600;font-size:14px;display:block;margin-bottom:4px}
-.ar{display:flex;gap:10px;justify-content:center;margin-top:26px}.ar button{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}.ar button:hover{background:rgba(255,255,255,.22)}.ar button:disabled{opacity:.35;cursor:default}
-.fine{color:var(--soft);font-size:15px;max-width:60em;margin-top:34px}
-@media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr);justify-items:center;padding:72px 5vw}.tw>div:first-child{width:100%}.jobs button{font-size:17px}}
-</style></head><body><header class="scene hero" id="top">
-<nav aria-label="Main"><a href="#top"><img src="/icon.png" alt="">Renuo</a><a href="/guide/">Guide</a><a href="/support.html" class="hidem">Support</a><a href="/give.html">Give</a></nav>
-<video data-v="hero" muted playsinline loop autoplay aria-label="Renuo on an iPhone as the sky turns from dawn to night"></video>
-<div class="t"><h1>A coach for your spirit, mind and body.</h1><p class="x">For the first-timer, the busy parent, the athlete chasing a time, and anyone who wants to grow in faith. One day, one app.</p>
-<div class="acts"><button class="go" id="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.500.86l12.500-7.500a1 1 0 0 0 0-1.720L8.500 3.640A1 1 0 0 0 7 4.500z"/></svg>Watch the film, 2 min</button><a class="ln" href="#try">Try the app</a></div></div></header>
-<main><section class="try" id="try"><div class="tw"><div><h2>Go on, take it for a spin.</h2><p class="lead">This iPhone works. Tap it, swipe between tabs, or pick something below and watch the app respond.</p>
-<div class="sw"><span>How did you sleep?<span class="two2"><button type="button" data-slept="good" aria-pressed="true">Well</button><button type="button" data-slept="bad" aria-pressed="false">Badly</button></span></span>
-<button type="button" class="tg" id="faith" role="switch" aria-checked="true"><i></i>Spiritual Resilience</button></div>
-<div class="jobs" id="jobs"><button type="button" data-j="sleep"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Sleep badly, then see what your coach says</button><button type="button" data-j="coach"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Tell your coach your day fell apart</button><button type="button" data-j="lift"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Finish a workout and earn a medal</button><button type="button" data-j="build"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Build your own workout</button><button type="button" data-j="food"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Eat for a long run day</button><button type="button" data-j="ghost"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Fly over a run, then race your ghost<em>Coming next</em></button><button type="button" data-j="breathe"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Breathe a verse</button><button type="button" data-j="bible"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Highlight a verse in the Bible</button><button type="button" data-j="sabbath"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Keep a Sabbath</button><button type="button" data-j="line"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Write one line tonight</button></div>
-<div class="st"><span id="count" role="status"></span><button type="button" id="again">Start fresh</button></div></div>
-<div id="dev"><div class="shell"><div id="app" role="region" aria-label="Try Renuo, an interactive sample"></div></div></div></div>
-<div class="gh"><p class="fine" style="margin:0;padding-bottom:60px">A sample with made-up data. The coach’s answers here are written ahead, and nothing you type or tap is saved or sent. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>.</p></div></section>
-<div id="ch"></div>
-<section class="gal" id="screens"><div class="gh"><h2>Everything in one app</h2><p class="lead">Swipe through real screens from Renuo.</p><div class="fl" id="fl"><button type="button" data-g="0" aria-pressed="true">Mornings</button><button type="button" data-g="1" aria-pressed="false">Training</button><button type="button" data-g="2" aria-pressed="false">Coach</button><button type="button" data-g="3" aria-pressed="false">Food</button><button type="button" data-g="4" aria-pressed="false">Progress</button><button type="button" data-g="5" aria-pressed="false">Spirit</button><button type="button" data-g="6" aria-pressed="false">Coming next</button></div></div><div class="tr" id="tr" tabindex="0" role="region" aria-label="App screens, swipe or use the arrow keys"><figure data-g="0"><div class="ph"><img src="/shots/today.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Your whole day on one screen"></div><figcaption><b>Your whole day on one screen</b>Training, food, water and habits, with what to do next at the top.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/week.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: A week that fits your life"></div><figcaption><b>A week that fits your life</b>Move it, shorten it or swap it. The rest of the week adjusts.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/ex-workout-day.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: Every workout, step by step"></div><figcaption><b>Every workout, step by step</b>Sets, reps and why it’s there.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/ex-browser.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: A full exercise library"></div><figcaption><b>A full exercise library</b>Filter by the equipment you have and your level.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/ex-goblet-squat-end.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: See how every move is done"></div><figcaption><b>See how every move is done</b>A 3D figure you can slow down or turn, with the working muscles lit.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/ex-deadlift-start.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: Start and finish positions"></div><figcaption><b>Start and finish positions</b>Learn the setup before you pick up the weight.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/ex-pull-up-end.webp" width="603" height="1311" loading="lazy" alt="Renuo screen: From first try to advanced"></div><figcaption><b>From first try to advanced</b>Each move shows its level and the muscles it works.</figcaption></figure>
-<figure data-g="1"><div class="ph"><img src="/shots/ghost-run.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Race your own best"></div><figcaption><b>Race your own best</b>Replay a run against the fastest you’ve done it.</figcaption></figure>
-<figure data-g="2"><div class="ph"><img src="/shots/coach.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Ask it anything about your day"></div><figcaption><b>Ask it anything about your day</b>Sore, busy or hungry. It answers, and changes wait for your yes.</figcaption></figure>
-<figure data-g="3"><div class="ph"><img src="/shots/snap-a-meal.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Snap a meal"></div><figcaption><b>Snap a meal</b>Your iPhone lists what’s on the plate. You check it before it counts.</figcaption></figure>
-<figure data-g="3"><div class="ph"><img src="/shots/recipe-book.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Your regulars, one tap away"></div><figcaption><b>Your regulars, one tap away</b>Meals you eat often are saved and ready to log.</figcaption></figure>
-<figure data-g="4"><div class="ph"><img src="/shots/progress.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: Your week, wrapped"></div><figcaption><b>Your week, wrapped</b>Records, trophies and streaks that show the work adding up.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/spirit-word-for-this-morning.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: A word for this morning"></div><figcaption><b>A word for this morning</b>A King James verse with one small step each for body, mind and spirit.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/spirit-breath-prayer.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: Breathe it"></div><figcaption><b>Breathe it</b>Turn the verse into a slow breath prayer.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/spirit-sabbath.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: Keep a Sabbath"></div><figcaption><b>Keep a Sabbath</b>Pick your day. The rings and targets step back.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/spirit-one-line-tonight.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: One line tonight"></div><figcaption><b>One line tonight</b>A thank you or something hard. It stays on your iPhone, and no AI reads it.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/spirit-remember.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: See how far you’ve come"></div><figcaption><b>See how far you’ve come</b>Your own words come back on a day like the one you wrote them on.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/spirit-learn-it-on-the-run.webp" width="640" height="1391" loading="lazy" alt="Renuo screen: Learn a verse"></div><figcaption><b>Learn a verse</b>A few more words disappear each time, until you know it.</figcaption></figure>
-<figure data-g="5"><div class="ph"><img src="/shots/bible.webp" width="462" height="1001" loading="lazy" alt="Renuo screen: The King James Bible"></div><figcaption><b>The King James Bible</b>The full text, with highlights and search.</figcaption></figure>
-<figure data-g="6"><div class="ph"><img src="/shots/run-map.webp" width="640" height="1395" loading="lazy" alt="Renuo screen: See every street you ran"></div><figcaption><u>Design, coming in a later update</u><b>See every street you ran</b>A dark 3D map with three moments your coach picked out.</figcaption></figure>
-</div><div class="ar"><button type="button" id="pv" aria-label="Previous screens"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="nx" aria-label="Next screens"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="gh"><p class="fine">Screens use sample data. Renuo isn’t out yet, and some of what you see here arrives in the first updates after launch.</p></div></section>
-<section class="end"><div class="in"><h2>Wherever you’re starting from</h2><div class="two">
-<div><h3>You don’t know where to start</h3><p>Answer a few questions and get a plan that fits your week, your equipment and your level. Each day tells you what to do.</p></div>
-<div><h3>You can’t find the time</h3><p>Say what changed and your plan moves with you. Your meals, shopping list and prep for the week are planned too.</p></div>
-<div><h3>You want to be faster and stronger</h3><p>Running and lifting in one plan, with every set logged, next weights suggested and your records kept.</p></div>
-<div><h3>You want to grow in your faith</h3><p>A daily verse, a full King James Bible, a 30-day reading plan and a Sabbath that keeps your day of rest clear. No AI picks, explains or reads scripture. It’s off until you turn it on.</p></div>
-<div><h3>You want a coach, not a chatbot</h3><p>Hear your morning in a natural voice made on your iPhone. Ask for a change in plain words and approve it with a tap.</p></div>
-<div><h3>Private by design</h3><p>No Renuo account and no ads. Your plan, logs and health data stay on your iPhone unless you connect a service or share something yourself.</p></div></div></div>
-<div class="last"><img src="/icon.png" alt="Renuo app icon"><h2>Renew spirit, mind &amp; body</h2><p>Free on iPhone. Coming soon to the App Store.</p><!-- At launch: swap the button for Apple's official App Store badge and link. --><div class="acts"><a class="go" style="padding:0 26px" href="https://www.instagram.com/getrenuo/" rel="me">Follow for launch day</a><button class="ln" id="play2">Watch the film</button><a class="ln" href="#try">Try the app again</a></div></div></section>
-</main><footer><div><nav aria-label="Footer"><a href="/guide/">Guide</a><a href="/support.html">Support</a><a href="/give.html">Give</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://www.instagram.com/getrenuo/">Instagram</a></nav>
-<p>For healthy adults 18 and over. Renuo is not medical advice.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a>.</p><p>© 2026 Renuo Labs LLC</p></div></footer>
-<div class="rail" id="rail" role="navigation" aria-label="Moments in the day"></div>
-<dialog id="film" aria-label="The Renuo film"><button id="shut">Close</button><video id="fv" controls playsinline preload="none"></video></dialog>
-<script>{
-const $=i=>document.getElementById(i),tall=matchMedia('(max-aspect-ratio:1/1)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const C=[['spirit','5:12 AM','Spirit','Start with something bigger than a workout.','Turn on Spiritual Resilience for a King James verse that fits your day, and a breath prayer to begin it. It’s optional.','r up'],
-['plan','5:13 AM','Plan','Never wonder what to do next.','New to this or training for a race, you open one screen and see today’s work. Tap to start it or change it.','up'],
-['coach','5:15 AM','Coach','Life moves. Your plan moves with it.','Tell your coach in your own words. The session moves, and one tap undoes it.','r up'],
-['create','12:32 PM','Create','Pick the moves. Renuo does the math.','Choose the exercises. Renuo fills in sets, reps and weights, and you can change any of them.','up'],
-['food','12:40 PM','Food','Eat for your goal, and for today’s work.','Calories start from your goal and rise on hard and long days.','r up'],
-['watch','5:48 PM','Watch','Start on your wrist. Your phone keeps up.','Start today’s session on Apple Watch. Your iPhone follows along, and your summary is waiting when you open Renuo.','r'],
-['summary','6:34 PM','Summary','Proof you’re getting stronger.','Your time, your sets, what you lifted, and a medal when you beat your best.',''],
-['run','Saturday, 6:15 AM','Run','See every street you ran.','Your route on a dark 3D city, with three moments your coach picked out. Swipe a note and the map flies there.','up'],
-['ghost','Saturday, 6:15 AM','Race','Race the best you’ve ever been.','Replay a run against your own best on the same route, mile by mile.','up'],
-['metrics','9:41 PM','Metrics','End the day knowing.','Sleep, resting heart rate, HRV and breathing, each shown against your own usual range.','r'],
-['night','9:44 PM','Night','And end it grateful.','One line to God about today. It stays on your iPhone, and no AI reads it.','']];
-$('ch').innerHTML=C.map(c=>`<section class="scene ${c[5]}" id="${c[0]}"><video data-v="${c[0]}" muted playsinline preload="metadata" aria-label="${c[2]} screen in Renuo"></video><div class="t"><time>${c[1]}</time><h2>${c[3]}</h2><p class="x">${c[4]}</p></div>${c[0]==='run'||c[0]==='ghost'?'<p class="mc">New run map, coming in the next update.<br>Map data © OpenStreetMap contributors, Overture Maps Foundation</p>':''}</section><p class="mcap">${c[4]}</p>`).join('');
-$('rail').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[2]}</a>`).join('');
-const V=[...document.querySelectorAll('[data-v]')];
-const src=()=>V.forEach(v=>{const n='/day/'+v.dataset.v+(tall.matches?'-tall':'');v.poster=n+'.jpg';v.src=n+'.mp4'});src();tall.addEventListener('change',()=>{src();V.forEach(v=>v.on&&go(v))});
-const T0={spirit:4,plan:3.1,coach:3.5,create:1.6,food:4,watch:3.3,summary:2.8,run:4.2,ghost:.95,metrics:2.7,night:1.3}; // the headline comes in once the camera settles
-const show=v=>v.parentNode.classList.remove('wait');
-const go=v=>{if(calm)return;const t=T0[v.dataset.v];if(t){v.currentTime=.9;v.parentNode.classList.add('wait');clearTimeout(v.tm);v.tm=setTimeout(()=>show(v),4000)}v.play().catch(()=>show(v))};
-V.forEach(v=>v.addEventListener('timeupdate',()=>{if(v.currentTime>=(T0[v.dataset.v]||0))show(v)}));if(calm){V.forEach(v=>{v.autoplay=false;v.controls=true})}
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.on=e.isIntersecting;if(v.on){go(v)}else v.pause()}),{threshold:.4});V.forEach(v=>io.observe(v));
-const mark=()=>{const m=innerHeight/2;let on=-1;C.forEach((c,i)=>{const r=$(c[0]).getBoundingClientRect();if(r.top<m&&r.bottom>-80)on=i});const e=$('metrics').getBoundingClientRect();$('rail').classList.toggle('on',on>=0&&e.bottom>m*.6);[...$('rail').children].forEach((a,i)=>a.classList.toggle('on',i===on));const q=$('rail'),w=q.children[on];if(w&&q.scrollWidth>q.clientWidth)q.scrollTo({left:w.offsetLeft-q.clientWidth/2+w.offsetWidth/2,behavior:'smooth'})};addEventListener('scroll',mark,{passive:true});mark();
-const f=$('film'),fv=$('fv');const open=n=>{fv.src='/film/renuo-film'+(tall.matches?'-tall':'')+'.mp4';f.showModal();V.forEach(v=>v.pause());fv.play().catch(()=>{})};$('play').onclick=$('play2').onclick=()=>open('film');$('shut').onclick=()=>f.close();f.addEventListener('close',()=>{fv.pause();V.forEach(v=>v.on&&go(v))});fv.onended=()=>f.close();
+html{scroll-behavior:smooth;scroll-padding-top:52px;background:#000}
+body{color-scheme:dark;background:#000;color:var(--ink);font:17px/1.47 var(--sans);letter-spacing:-.015em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ol);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #4DA3FF;outline-offset:3px}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:650;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,92px);line-height:1.03;letter-spacing:-.042em}
+h2{font-size:clamp(38px,5.2vw,72px);line-height:1.06;letter-spacing:-.037em}
+h3{font-size:clamp(24px,2.3vw,32px);line-height:1.1;letter-spacing:-.028em}
+.lead{font-size:clamp(19px,1.8vw,25px);line-height:1.35;color:var(--soft);letter-spacing:-.02em;text-wrap:pretty;max-width:30em}
+sup{font-size:.55em;line-height:0;vertical-align:.7em;letter-spacing:0}sup a{color:inherit;padding:8px 3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--o);color:#000;font-weight:600}
+.cta:hover{background:#ff8450;text-decoration:none}.cta.two{background:none;box-shadow:inset 0 0 0 1.5px var(--ol);color:var(--ol)}.cta.two:hover{background:#2a140b}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.phone{position:relative;aspect-ratio:1320/2653;border-radius:28px;overflow:hidden;background:#000}
+.phone img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}.phone img+img{opacity:0}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(18,18,20,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav .w{height:52px;display:flex;align-items:center;gap:26px;font-size:14px}
+.nav a{color:var(--ink);min-height:44px;display:flex;align-items:center}.nav .b{font-size:19px;font-weight:650;letter-spacing:-.03em;margin-right:auto;gap:9px}.nav .b img{width:26px;border-radius:6px}
+.nav .cta{min-height:32px;padding:0 15px;font-size:14px;position:relative}.nav .cta:after{content:"";position:absolute;inset:-6px 0}
+/* hero */
+.hero{position:relative;text-align:center;padding-top:clamp(40px,7vh,84px);overflow:clip}
+.hero .lead{margin:18px auto 0}.hero .acts{justify-content:center}
+.dawn2{position:absolute;left:50%;top:clamp(230px,30vh,330px);width:max(1500px,130vw);aspect-ratio:2.1;margin-left:calc(max(1500px,130vw)/-2);background:radial-gradient(closest-side,rgba(255,176,110,.95),rgba(255,107,44,.62) 24%,rgba(165,62,90,.42) 48%,rgba(60,42,130,.24) 72%,transparent);transform:translateY(calc((1 - var(--sun,1))*38%)) scale(calc(.62 + .38*var(--sun,1)));opacity:var(--sun,1)}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:44px;padding-bottom:90px;perspective:1600px}
+/* Apple's own iPhone picture, used as Apple supplies it: always straight on, whole and still, with no shadow */
+.ip{position:relative;aspect-ratio:1470/3000}.ip>.sc{position:absolute;left:5.1%;top:2.2%;width:89.8%;height:95.600%;border-radius:13.900%/6.400%;overflow:hidden;background:#000}.ip>.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ip>.bz{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+#dev{opacity:var(--sun,1)}#dev .bz{position:absolute;z-index:2;left:-8.840px;top:-6.100px;width:447.700px;height:913.600px;max-width:none;pointer-events:none}
+.ask{display:flex;align-items:center;gap:14px;font-size:16px;flex-wrap:wrap;justify-content:center;position:relative}
+.seg2{display:inline-flex;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}.seg2 button{min-height:40px;padding:0 18px;border-radius:99px;font-weight:600}.seg2 [aria-pressed=true]{background:#fff;color:#000}
+.seeit{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative}.seeit button{min-height:44px;padding:0 17px;border-radius:99px;background:rgba(255,255,255,.14);font-size:15px;font-weight:600}.seeit [aria-pressed=true]{background:#fff;color:#000}.said{min-height:1.5em;font-size:15px;position:relative;text-align:center;padding-inline:20px}
+#app .views>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}#app .views>.on{opacity:1}#app .taps button{position:absolute;z-index:2;border-radius:22px;padding:0}#app .taps button:focus-visible{outline:3px solid #fff;outline-offset:-3px}@media(hover:hover){#app .taps button:hover{background:rgba(255,255,255,.08)}}
+/* highlights */
+.hl{padding:clamp(80px,10vw,140px) 0 60px}.hl h2{margin-bottom:38px}
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(20px,(100vw - 1200px)/2);scroll-padding-inline:max(20px,(100vw - 1200px)/2)}.reel::-webkit-scrollbar{display:none}
+.shot{flex:none;width:min(1200px,100vw - 40px);height:min(675px,72vh);min-height:460px;scroll-snap-align:center;border-radius:28px;overflow:hidden;position:relative;background:#0b0b10;isolation:isolate}
+.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transform:scale(1.08);transition:transform 1.6s var(--ease)}.shot.on video{transform:none}
+.shot div{position:absolute;top:44px;width:min(40%,430px);font-size:clamp(23px,2.3vw,32px);font-weight:600;line-height:1.16;letter-spacing:-.028em;text-wrap:balance}.shot .l{left:48px}.shot .rr{right:48px}
+.js .shot div{opacity:0;transform:translateY(16px);transition:opacity .7s .25s,transform .9s .25s var(--ease)}.js .shot.on div{opacity:1;transform:none}
+.shot small{display:block;font-size:14px;font-weight:500;letter-spacing:-.01em;margin-top:12px;opacity:.85}
+.ctl{position:sticky;bottom:22px;z-index:5;display:flex;justify-content:center;gap:12px;margin-top:26px;pointer-events:none}.ctl>*{pointer-events:auto;background:rgba(52,52,56,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.dots{display:flex;align-items:center;border-radius:99px;padding:0 14px;height:56px}.dots button{height:44px;padding:0 6px;display:flex;align-items:center}.dots i{display:block;width:9px;height:9px;border-radius:9px;background:#8d8d93;overflow:hidden;transition:width .45s var(--ease)}.dots .on i{width:52px}.dots b{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.pp{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+/* closer look */
+.intro{text-align:center;padding:clamp(90px,12vw,170px) 0 20px}.intro .lead{margin:18px auto 0}
+.look{height:200vh;position:relative}
+.lp{position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px);overflow:clip}
+.lp:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 64% 60%,rgba(255,107,44,.34),rgba(120,50,110,.2) 45%,transparent 75%);opacity:var(--g,1)}
+.lp>.w{position:relative;height:100%}
+.spin{position:absolute;left:62%;top:50%;height:min(80vh,780px);aspect-ratio:1470/3000;transform:translateY(-50%)}
+.spin .ip{height:100%;transition:opacity .45s}.spin.near .ip{opacity:0}
+.near-up{position:absolute;left:-14%;right:-14%;top:9%;bottom:9%;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14);opacity:0;visibility:hidden;transform:scale(.9);transition:opacity .45s,transform .9s var(--ease),visibility .45s}.spin.near .near-up{opacity:1;visibility:visible;transform:none}
+.near-up img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .5s}.near-up img.on{opacity:1}
+.pills{position:absolute;left:0;top:50%;transform:translateY(-50%);width:390px;list-style:none;padding:0 0 0 58px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;z-index:3}
+.pills li{background:rgba(48,48,52,.82);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:28px;overflow:hidden;max-width:100%}
+.pills li>button{display:flex;align-items:center;gap:13px;min-height:54px;padding:0 24px 0 15px;font-weight:600;white-space:nowrap}.pills li>button svg{flex:none}.pills li>button:hover{background:rgba(255,255,255,.06)}
+.pills p{display:none;padding:22px 26px 24px;line-height:1.42;width:332px;max-width:100%}.pills .on>button{display:none}.pills .on p{display:block}
+.js .pills li{opacity:0;transform:scale(.3,.86);transform-origin:0 50%;transition:opacity .3s,transform .55s var(--ease)}.js .pills.in li{opacity:1;transform:none}.js .pills li>*{opacity:0;transition:opacity .35s .35s}.js .pills.in li>*{opacity:1}
+.ud{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transition:opacity .3s;z-index:4}.ud.in{opacity:1;visibility:visible}.ud button,.xx{width:44px;height:44px;border-radius:50%;background:rgba(66,66,70,.9);display:grid;place-items:center}.ud button:disabled{opacity:.35;cursor:default}
+.xx{position:absolute;right:0;top:22px;opacity:0;visibility:hidden;transition:opacity .3s;z-index:4}.xx.in{opacity:1;visibility:visible}
+/* glow word */
+.word{height:190vh}.word>div{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:clip}
+.word b{font-size:clamp(66px,17vw,250px);font-weight:650;letter-spacing:-.055em;line-height:1.1;position:relative;color:#8b8b90}
+.word b span{position:absolute;inset:0;color:#fff;text-shadow:0 0 .1em #ffd2b4,0 0 .3em #ff7a3c,0 0 .7em #c2405c}
+/* tuesday */
+.tue{height:520vh;position:relative;color:#fff;background:#1b2358}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.pin>i{position:absolute;inset:0;z-index:-1;opacity:0}
+.pin>i:nth-of-type(1){opacity:1;background:linear-gradient(#0c1236,#2b2c68 38%,#7c4470 66%,#cf6d55 88%,#eda066)}
+.pin>i:nth-of-type(2){background:linear-gradient(#0b4a8f,#1c69b3 45%,#3f8ac4 78%,#5f9fcc)}
+.pin>i:nth-of-type(3){background:linear-gradient(#120f33,#40265e 40%,#93384f 68%,#d9592c 92%,#f08a3c)}
+.pin>i:nth-of-type(4){background:#000;z-index:4;pointer-events:none}
+.pin .w{height:100%;padding:84px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.caps{grid-column:1;display:grid;align-items:center;z-index:2}.caps>div{grid-area:1/1;transition:opacity .35s,transform .5s var(--ease)}
+.caps b{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:600;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.caps h2{font-size:clamp(28px,3.9vw,56px);max-width:11em}.caps p{margin-top:14px;font-size:clamp(17px,1.4vw,21px);line-height:1.4;max-width:25em}
+.js .caps>div{opacity:0;transform:translateY(20px);visibility:hidden}.js .caps>.on{opacity:1;transform:none;visibility:visible}
+.times{grid-column:1;display:flex;gap:4px;justify-self:start;background:rgba(10,10,30,.42);border-radius:99px;padding:4px;z-index:3}
+.times button{min-height:44px;padding:0 17px;border-radius:99px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.times .on{background:#fff;color:#000}
+.box{grid-column:2;grid-row:1/3;position:relative;display:grid;place-items:center}.box .phone{height:min(74vh,760px)}
+/* the city flight */
+.jx{height:760vh;position:relative;background:#000}.jx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#000 url(/h/city/still.webp) center/cover}
+.jx-pin.live{background-image:none}.jx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jx-pin:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 86%,rgba(0,0,0,.8)),linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 34%,transparent 58%)}
+.jx-in{position:relative;z-index:2;height:100%;display:grid;align-items:center;pointer-events:none}.jx-in a{pointer-events:auto}
+.jx-c{grid-area:1/1;max-width:25em;transition:opacity .4s,transform .6s var(--ease),visibility .4s}.jx-c h2{font-size:clamp(36px,4.7vw,68px);max-width:9em}.jx-c p{margin-top:16px;color:#d2d2d7;font-size:clamp(18px,1.5vw,22px);line-height:1.4;text-wrap:pretty}
+.js .jx-c{opacity:0;visibility:hidden;transform:translateY(24px)}.js .jx-c.on{opacity:1;visibility:visible;transform:none}
+.jx-m{position:absolute;z-index:3;left:max(20px,50% - 600px);bottom:48px;display:flex;align-items:baseline;gap:8px;font-size:20px;color:#d2d2d7;transition:opacity .4s}.jx-m[hidden]{display:none}.jx-m b{font-size:clamp(34px,3.4vw,48px);font-weight:650;letter-spacing:-.04em;color:var(--o);font-variant-numeric:tabular-nums}
+.jx-s{position:absolute;z-index:3;right:max(20px,50% - 600px);bottom:20px;font-size:12px;line-height:1.35;color:#a1a1a6;text-align:right}.jx-s a{color:inherit;text-decoration:underline}
+@media(max-width:860px){.jx{height:640vh}.jx-pin{background-image:url(/h/city/still-tall.webp)}.jx-pin:after{background:linear-gradient(transparent 42%,rgba(0,0,0,.72) 66%,rgba(0,0,0,.9))}.jx-in{align-items:end;padding-bottom:128px}.jx-m{bottom:62px}.jx-s{left:20px;right:20px;bottom:16px;text-align:left;font-size:11px}}
+/* numbers */
+.num{height:230vh;position:relative}.num>div{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;place-items:center}
+.num video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.num .n{position:relative;text-align:center;width:min(980px,100% - 40px)}.num ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,5vh,58px) 24px;margin-top:clamp(30px,6vh,64px)}
+.num b{display:block;font-size:clamp(38px,5.4vw,76px);font-weight:650;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}.num li span{display:block;color:#c7c7cc;margin-top:8px;font-size:16px;line-height:1.3}
+/* bento */
+.fog{padding-block:clamp(72px,9vw,128px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(300px,auto);gap:16px;margin-top:52px}
+.tile{position:relative;background:var(--tile);border-radius:28px;overflow:hidden;padding:30px;display:flex;flex-direction:column}
+.tile p{color:var(--soft);margin-top:10px;max-width:24em}.tile>.ip{margin:28px auto 0;height:560px;flex:none}
+.ta,.tc{grid-column:span 3}.td{grid-column:span 2}.td>.ip{height:470px}
+.plus{position:absolute;z-index:3;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:#424245;color:#fff;display:grid;place-items:center;transition:transform .3s}.plus[aria-expanded=true]{transform:rotate(45deg)}
+.more{position:absolute;inset:0;z-index:2;background:#1f1f21;color:var(--ink);padding:30px 30px 76px;font-size:18px;line-height:1.42;visibility:hidden;opacity:0;transition:opacity .25s;overflow:auto}.more.on{visibility:visible;opacity:1}.more b{display:block;font-size:24px;letter-spacing:-.028em;line-height:1.1;margin-bottom:12px}
+.dusk{background:linear-gradient(170deg,#141a4a,#5b3a72 48%,#c9624f 85%,#e78d56)}.dusk p{color:#fff}.hot{background:var(--o);color:#000}.hot p{color:#000}
+.rec{list-style:none;padding:0;margin-top:auto;padding-top:24px}.rec li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.rec b{white-space:nowrap}.rec li:last-child{padding-right:56px}
+.huge{font-size:clamp(68px,8vw,112px);font-weight:650;letter-spacing:-.055em;line-height:.95;margin-top:auto;padding-top:20px}
+.keys{margin-top:auto;padding-top:22px;font-size:clamp(23px,2.1vw,29px);font-weight:600;letter-spacing:-.03em;line-height:1.22}
+/* faith */
+.faith{background:var(--paper);padding-block:clamp(84px,10vw,150px)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7vw;align-items:center}
+.faith h2,.faith .lead{color:#2B2115}.faith .lead{margin-top:18px;color:#5c4c36}
+.tog{display:flex;align-items:center;gap:14px;margin:30px 0;font-size:19px;font-weight:600;min-height:48px;color:#2B2115}
+.tog i{width:60px;height:36px;border-radius:99px;background:#a99a80;position:relative;transition:background .25s;flex:none}.tog i:after{content:"";position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s}
+[aria-checked=true] i{background:#8A6200}[aria-checked=true] i:after{transform:translateX(24px)}
+.leaf{background:#FFFCF5;border-radius:24px;padding:28px 30px;max-width:620px;box-shadow:0 1px 0 #e2d5bb}
+.leaf .v{display:block;text-align:left;width:100%;font:21px/1.55 "Iowan Old Style",Charter,Georgia,serif;letter-spacing:0;color:#2B2115;padding:5px 0}.leaf .v span{padding:3px 2px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pens{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.pens button{width:44px;height:44px;border-radius:50%;border:6px solid #FFFCF5;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}.pens .on{box-shadow:0 0 0 2px #2B2115,inset 0 0 0 1px rgba(0,0,0,.22)}.pens span{font-size:15px;color:#5c4c36;margin-left:6px}
+.small{font-size:13px;line-height:1.45}.fbox{height:min(80vh,700px);aspect-ratio:1470/3000;margin-right:3vw}.fbox .ip{height:100%}#fon{opacity:0;transition:opacity .5s}
+/* privacy */
+.priv{padding-block:clamp(84px,11vw,160px)}.priv h2{max-width:13em}.priv .lead{margin-top:20px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px}.tri h3{font-size:26px}.tri p{color:var(--soft);margin-top:8px}
+details summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;font-weight:600;list-style:none;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:26px;font-weight:400;line-height:1}[open]>summary:after{content:"–"}
+.priv details{margin-top:48px;border-top:1px solid var(--line);padding-top:14px}.priv dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 28px;margin-top:14px}.priv dt{font-weight:600}.priv dd{color:var(--soft)}
+/* pro */
+.pro{padding-block:clamp(72px,9vw,128px)}.pro .lead{margin-top:18px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:52px}.vs>div{border-radius:28px;padding:34px;background:var(--tile)}.vs>.k{background:#29292c}
+.vs ul{list-style:none;padding:0;margin-top:20px}.vs li{padding:11px 0;border-top:1px solid #424245}.vs p{margin-top:8px;color:var(--soft)}
 
-// the try-it iPhone fits the window
-const dv=$('dev'),fit=()=>dv.style.setProperty('--k',Math.min(1,Math.max(.62,(innerHeight-(innerWidth>900?70:24))/902),(document.documentElement.clientWidth*.92)/430).toFixed(3));fit();addEventListener('resize',fit);
-// the screen gallery
-const tr=$('tr'),fig=[...tr.children],step=d=>{const w=fig[1].offsetLeft-fig[0].offsetLeft;tr.scrollBy({left:d*w*Math.max(1,Math.floor(tr.clientWidth/w)-1),behavior:calm?'auto':'smooth'})};
-$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);
-const mid=f=>f.offsetLeft+f.offsetWidth/2-tr.clientWidth/2;
-$('fl').onclick=e=>{const b=e.target.closest('button');if(b)tr.scrollTo({left:mid(fig.find(f=>f.dataset.g===b.dataset.g)),behavior:calm?'auto':'smooth'})};
-const gm=()=>{const x=tr.scrollLeft,end=x>=tr.scrollWidth-tr.clientWidth-4;let n=0;fig.forEach((f,i)=>{if(Math.abs(mid(f)-x)<Math.abs(mid(fig[n])-x))n=i});if(x<4)n=0;if(end)n=fig.length-1;$('pv').disabled=x<4;$('nx').disabled=end;[...$('fl').children].forEach(b=>{const on=b.dataset.g===fig[n].dataset.g;if(on&&b.getAttribute('aria-pressed')!=='true'){const q=$('fl');q.scrollTo({left:b.offsetLeft-q.clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'})}b.setAttribute('aria-pressed',on)})};
-tr.addEventListener('scroll',gm,{passive:true});gm();
-}</script><script src="/try/try.js" defer></script></body></html>
+.pro table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}.pro td,.pro th{text-align:left;padding:13px 20px 13px 0;border-top:1px solid var(--line);vertical-align:top;width:50%}.pro details{margin-top:26px}.pro summary{color:var(--ol)}
+.end{text-align:center;padding-block:30px clamp(80px,10vw,140px)}.end img{width:104px;border-radius:24px;margin:0 auto 26px;box-shadow:0 0 90px 10px rgba(255,107,44,.4)}.end .lead{margin:16px auto 0}.end .acts{justify-content:center}
+footer{background:var(--tile);font-size:13px;line-height:1.5;color:var(--soft);padding:26px 0 40px}footer ol{padding-left:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}footer li{padding:3px 0}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}.cols b{color:var(--ink);display:block;margin-bottom:4px}.cols a{display:block;color:var(--soft);padding:6px 0}footer p{padding-top:14px}
+dialog{border:0;border-radius:28px;padding:34px;width:min(520px,100vw - 32px);margin:auto;color:var(--ink);background:#1f1f21}dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:#424245;display:grid;place-items:center}dialog h2{font-size:34px;padding-right:44px}dialog .o{padding:18px 0;border-top:1px solid var(--line);margin-top:18px}dialog .o+.o{margin-top:0}dialog .o p{color:var(--soft);margin:4px 0 12px}dialog .none{color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:860px){
+.nav .h,.hero br,.ud{display:none}
+.shot{height:auto;aspect-ratio:9/15;max-height:78svh;min-height:0}.shot video{object-position:50% 0}.shot div{left:24px!important;right:24px!important;top:24px;width:auto;font-size:22px;text-align:center}.shot small{margin-top:5px;font-size:13px}
+.spin{left:50%;top:27%;height:50svh;transform:translate(-50%,-50%)}.near-up{left:-22%;right:-22%;top:3%;bottom:3%;border-radius:24px}
+.pills{top:auto;bottom:18px;transform:none;width:100%;padding:0;flex-direction:row;flex-wrap:wrap;gap:8px}.pills li>button{min-height:46px;padding:0 15px 0 10px;gap:8px;font-size:15px}.pills p{width:100%;padding:18px 20px;font-size:16px}.pills .on{width:100%}
+.lp:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,#000 26%);z-index:1}
+.ud{left:auto;right:0;top:34%;}.xx{top:14px}
+.pin .w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:66px 0 16px;row-gap:14px;text-align:center}
+.caps{align-items:start}.caps h2{font-size:27px;margin-inline:auto}.caps b{margin-bottom:4px;font-size:17px}.caps p{margin:8px auto 0;font-size:16px}
+.box{grid-column:1;grid-row:2;overflow:clip;margin-inline:-20px;border-radius:0;-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}.box .phone{height:92%;font-size:11px}.times{grid-row:3;justify-self:center}
+.num ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ta,.tc,.td{grid-column:span 2}
+.fg{grid-template-columns:minmax(0,1fr);gap:48px}.fbox{margin:0 auto;height:620px}
+.tri{grid-template-columns:minmax(0,1fr)}.priv dl{grid-template-columns:minmax(0,1fr);gap:4px}.priv dd{margin-bottom:14px}
+.vs{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.more,.vs>div{padding:26px}.more{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{transition:none!important}.look{height:auto}.lp{position:relative;top:0}.word{height:auto}.word>div{position:relative;height:60vh}.jx{height:auto}.jx-pin{position:relative}}
+</style></head><body>
+<header class="nav"><nav class="w" aria-label="Main"><a class="b" href="#top"><img src="/h/img/icon.png" alt="">Renuo</a><a class="h" href="#look">Overview</a><a class="h" href="/guide/">Guide</a><a class="h" href="#privacy">Privacy</a><a class="h" href="/support.html">Support</a><a class="h" href="/give.html">Give</a><button class="cta" data-notify>Notify me</button></nav></header>
+<main id="top">
+<section class="hero"><div class="dawn2"></div><div class="w" style="position:relative"><h1>Training that bends <br>with your day.</h1><p class="lead">AI coaching for body, mind and, if you want it, spirit. Free on iPhone. Coming soon.</p><div class="acts"><button class="cta" data-notify>Notify me</button><a class="cta two" href="#look">Take a closer look</a></div></div>
+<div class="stage"><div id="dev"><div class="shell"><div id="app" role="region" aria-label="Real Renuo screens you can tap"><div class="views"><img class="on" src="/h/img/r-today.webp" alt="Today: a clear morning sky, the sun on its path and a tempo run up next"></div></div><img class="bz" src="/h/img/iphone-18-pro-max.webp" alt=""></div></div>
+<div class="ask"><span>Real app screens. Tap around. How did you sleep?</span><span class="seg2"><button data-show="call" aria-pressed="false">Well</button><button data-show="low" aria-pressed="false">Badly</button></span></div>
+<div class="seeit" role="group" aria-label="See it move"><button data-show="scroll">Scroll Today</button><button data-show="set">Log a set</button><button data-show="run">Replay a run</button><button data-show="ghost">Race your ghost</button><button data-show="spirit">Breath prayer</button></div>
+<p class="said" id="said" aria-live="polite"></p></div></section>
+
+<section class="hl" id="highlights"><div class="w"><h2 class="rv">Get the highlights.</h2></div><div class="reel" id="reel" tabindex="0" role="region" aria-label="Highlights, swipe or use the arrow keys"></div><div class="ctl"><div class="dots" id="dots"></div><button class="pp" id="pp"></button></div></section>
+
+<section class="w intro" id="look"><h2 class="rv">Take a closer look.</h2><p class="lead rv">One app for the plan, the plate and the person.</p></section>
+<section class="look" aria-label="Closer look"><div class="lp"><div class="w"><div class="spin" id="spin"><div class="ip"><div class="sc"><img src="/h/img/r-today.webp" alt="Renuo’s Today screen: the sky with the sun on its path, today’s tempo run and how last night went"></div><img class="bz" src="/h/img/iphone-18-pro-max.webp" alt=""></div><div class="near-up" id="lens" aria-hidden="true"></div></div>
+<ul class="pills" id="pills"></ul><div class="ud" id="ud"><button aria-label="Previous feature"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><button aria-label="Next feature"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div>
+<button class="xx" id="xx" aria-label="Back to the whole phone"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div></section>
+
+<section class="word" aria-hidden="true"><div><b>Thursday<span>Thursday</span></b></div></section>
+<section class="tue" id="tuesday" aria-label="One Thursday"><div class="pin"><i></i><i></i><i></i><i></i><div class="w">
+<div class="caps"><div class="on"><b>6:45 AM</b><h2>You slept badly. It already knows.</h2><p>Renuo reads last night from Apple Health and offers a day off or a lighter one. You decide.<sup><a href="#fn1">1</a></sup></p></div>
+<div><b>12:30 PM</b><h2>Lunch. One tap. Logged.</h2><p>Tap Ate it. Your calories, protein, carbs and fat catch up.</p></div>
+<div><b>5:15 PM</b><h2>The meeting ran long. The workout moved.</h2><p>Tell your coach. It moves today’s tempo run to tomorrow, with one tap to undo.</p></div></div>
+<div class="box"><div class="phone" id="tp"><img loading="lazy" src="/h/img/r-t1.webp" alt="Coach’s Call: recovery first today, with rest today, a lighter version or keep my plan"><img loading="lazy" src="/h/img/r-t2.webp" alt="Food: a Greek chicken plate eaten for lunch, 1,248 calories left"><img loading="lazy" src="/h/img/r-t3.webp" alt="Coach: today’s tempo run moved to Friday, with Undo"></div></div>
+<div class="times" role="group" aria-label="Time of day"><button class="on">6:45</button><button>12:30</button><button>5:15</button></div></div></div></section>
+
+<section class="jx" id="city" aria-label="A run through downtown Jacksonville"><div class="jx-pin"><div class="jx-in w">
+<div class="jx-c on"><h2>See the whole run.</h2><p>One lap of downtown Jacksonville, Florida, where Renuo is made. Two bridges and 4.18 miles.</p></div>
+<div class="jx-c"><h2>Into the towers.</h2><p>The run starts by the river, then heads down Water Street into the middle of the city.</p></div>
+<div class="jx-c"><h2>Over the Main Street Bridge.</h2><p>The first climb, past the big blue lift towers.</p></div>
+<div class="jx-c"><h2>Back across the Acosta.</h2><p>The second climb, with the St. Johns River underneath.</p></div>
+<div class="jx-c"><h2>Home along the Riverwalk.</h2><p>Flat, quiet and right beside the water.</p></div>
+<div class="jx-c"><h2>Your streets look this good, too.</h2><p>The app draws your run on a dark 3D map. Turn it, tilt it, zoom in and play it back. Free at launch, part of Pro later.</p></div>
+</div><div class="jx-m" aria-hidden="true"><b>0.00</b>miles</div><p class="jx-s">Illustration drawn from real map data. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a></p></div></section>
+
+<section class="num" id="numbers"><div><video data-src="medal" muted playsinline loop aria-label="Renuo’s workout summary with a medal for a personal record"></video><div class="n"><h2>Strength in numbers.</h2><ul><li><b data-n="170" data-s="+">170+</b><span>exercises, each with a 3D figure you can slow down</span></li><li><b data-n="55">55</b><span>trophies to earn</span></li><li><b data-n="3">3</b><span>new quests every Monday</span></li><li><b data-n="1189" id="big">1,189</b><span>chapters of the King James Bible, if you want them</span></li><li><b>$0</b><span>for every feature at launch</span></li><li><b>0</b><span>accounts to make</span></li></ul></div></div></section>
+<section class="fog" id="features"><div class="w"><h2>The rest of your week, handled.</h2><div class="bento" id="bento">
+<article class="tile ta"><h3>Snap a meal.</h3><p>Your iPhone lists what’s on the plate. You check it before it counts.</p><div class="ip"><div class="sc"><img src="/h/img/r-snap.webp" alt="Renuo listing the foods in a photo of a chicken salad" loading="lazy"></div><img class="bz" src="/h/img/iphone-18-pro-max.webp" alt=""></div></article>
+<article class="tile ta dark"><h3>Weekly Wrapped.</h3><p>Records, hours and miles. Your whole week on one card worth sharing.</p><div class="ip"><div class="sc"><img src="/h/img/r-wins.webp" alt="Renuo Progress screen with a week wrapped card" loading="lazy"></div><img class="bz" src="/h/img/iphone-18-pro-max.webp" alt=""></div></article>
+<article class="tile tc"><h3>Full record history.</h3><p>Every best you’ve set, and the steps that got you there.</p><ul class="rec"><li><span>Fastest 5K</span><b>25:09</b></li><li><span>Longest run</span><b>8.8 mi</b></li><li><span>Highest peak power</span><b>663 W</b></li></ul></article>
+<article class="tile tc hot"><h3>Weekly quests.</h3><p>Small, winnable, and new every Monday.</p><div class="huge">3 new</div></article>
+<article class="tile td dusk"><h3>On your Lock Screen.</h3><p>Your session timer and today’s plan, without opening the app.</p><div class="huge">18:42</div><p>Upper-body strength</p></article>
+<article class="tile td"><h3>Bring your own AI.</h3><div class="keys">Claude<br>ChatGPT<br>Gemini<br>Grok</div></article>
+<article class="tile td dark"><h3>Race your ghost.</h3><p>Run it again, against the fastest you’ve ever done it.</p><div class="ip"><div class="sc"><img src="/h/img/r-ghost.webp" alt="Renuo replaying a run against a past best" loading="lazy"></div><img class="bz" src="/h/img/iphone-18-pro-max.webp" alt=""></div></article>
+</div></div></section>
+
+<section class="faith" id="spirit"><div class="w fg"><div><h2>Faith, if you want it.</h2><p class="lead">Turn it on for a daily King James verse, a breath prayer and a Sabbath. Leave it off and you won’t see it.<sup><a href="#fn2">2</a></sup></p>
+<button class="tog" id="mode" role="switch" aria-checked="false"><i></i>Spiritual Resilience: <span id="ms">Off</span></button>
+<div class="leaf"><p class="small" style="color:#5c4c36">1 Corinthians 9 · KJV</p><button class="v" aria-pressed="true"><span>Know ye not that they which run in a race run all, but one receiveth the prize? So run, that ye may obtain.</span></button><button class="v" aria-pressed="false"><span>I therefore so run, not as uncertainly; so fight I, not as one that beateth the air:</span></button><div class="pens" id="pens"></div></div></div>
+<div class="fbox"><div class="ip"><div class="sc"><img loading="lazy" src="/h/img/r-plain.webp" alt="Renuo’s Today screen without faith content"><img loading="lazy" src="/h/img/r-verse.webp" id="fon" alt="Renuo’s Today screen with a verse for this morning"></div><img class="bz" src="/h/img/iphone-18-pro-max.webp" alt=""></div></div></div></section>
+
+<section class="priv" id="privacy"><div class="w"><h2>Your health data stays on your iPhone. Unless you choose to share it.</h2><p class="lead">There’s no Renuo account to make, and we never receive your Apple Health data.<sup><a href="#fn3">3</a></sup></p>
+<div class="tri"><div><h3>No account.</h3><p>Open it and start. There’s nothing to sign up for.</p></div><div><h3>No ads.</h3><p>Your data is never sold, to anyone.</p></div><div><h3>Your AI, your key.</h3><p>The built-in coach runs on your iPhone. Add another only if you want one.</p></div></div>
+<details><summary>What leaves your iPhone, and when</summary><dl><dt>Food you look up</dt><dd>The words or barcode go to USDA and Open Food Facts. You can turn this off.</dd><dt>Weather</dt><dd>Your approximate location goes to Apple Weather, if you allow it.</dd><dt>Your own AI key</dt><dd>If you add one, that provider gets a summary that includes health data. Meal photos need a separate yes.</dd><dt>Route ideas</dt><dd>When you ask for a route, your iPhone downloads map squares for that area.</dd><dt>Services you connect</dt><dd>intervals.icu gets the workouts you choose to send. If you connect Google Calendar, Renuo asks only when you’re busy, not what for. All of it is off until you connect.</dd><dt>Friends</dt><dd>Challenges and workouts go where you send them. Calories and heart rate start off.</dd><dt>Problem reports</dt><dd>You see the email before you send it.</dd></dl></details></div></section>
+
+<section class="w pro" id="pro"><h2>Everything is free at launch.</h2><p class="lead">Renuo Pro comes in a later update. The coach and your plan stay free after it arrives.</p>
+<div class="vs"><div><h3>Free, and staying free</h3><p>What you need to train well.</p><ul><li>The AI coach, and plans it builds for you</li><li>Every planned workout, step by step</li><li>Food lookup, barcode scan and AI estimates</li><li>Records, streaks and friend challenges</li><li>Apple Health charts and what they mean</li></ul></div>
+<div class="k"><h3>Free at launch, Pro later</h3><p>For people who want to go deeper.</p><ul><li>Weekly Wrapped and weekly quests</li><li>Your full record history</li><li>Meal photos and a recipe book</li><li>Race your ghost</li><li>The dark 3D run map with coach’s notes</li><li>Live Activities and extra widgets</li></ul></div></div>
+<details><summary>Compare every feature</summary><table><thead><tr><th>Always free</th><th>Pro, later</th></tr></thead><tbody id="rows"></tbody></table></details></section>
+
+<section class="w end"><img src="/h/img/icon.png" alt="Renuo app icon"><h2>Renew spirit, mind and body.</h2><p class="lead">Free on iPhone. Coming soon to the App Store.</p><div class="acts"><button class="cta" data-notify>Notify me</button><a class="cta two" href="#top">Try the phone again</a></div></section></main>
+<footer><div class="w"><ol><li id="fn1">Needs your permission to read sleep from Apple Health. For healthy adults 18 and over. Renuo is not medical advice.</li><li id="fn2">Spiritual Resilience is off until you turn it on. No AI picks, explains or reads scripture. King James Version text.</li><li id="fn3">Some features send limited data when you use them. See “What leaves your iPhone, and when” above, or the&nbsp;<a href="/privacy.html">privacy page</a>.</li><li>Screens come from the app and show sample data. Some waits are cut short. The long coach answer in the highlights is an illustration. Nothing you tap is saved or sent.</li></ol>
+<div class="cols"><div><b>Explore</b><a href="#look">Overview</a><a href="#features">Features</a><a href="#spirit">Faith</a><a href="#pro">Free and Pro</a></div><div><b>Help</b><a href="/guide/">Guide</a><a href="/support.html">Support</a></div><div><b>Renuo Labs</b><a href="/give.html">Give</a><a href="https://www.instagram.com/getrenuo/">Instagram</a></div><div><b>Legal</b><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>.</p><p>© 2026 Renuo Labs LLC. Maps inside the app screens are from Apple Maps. Apple, Apple Health, Apple Maps, Apple Weather and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p></div></footer>
+<dialog id="note" aria-labelledby="nt"><button class="x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><h2 id="nt">Hear it first.</h2><div class="o"><h3>Follow @getrenuo</h3><p>We’ll post on Instagram the day Renuo is out.</p><a class="cta" href="https://www.instagram.com/getrenuo/">Follow on Instagram</a></div><div class="o"><h3>Pre-order on the App Store</h3><p>Free. Apple notifies you and downloads it on release day. This opens once Apple approves the app.</p></div><p class="none">We don’t ask for your email, so there’s no list to leak.</p></dialog>
+
+<script src="/h/phone.js"></script>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=matchMedia('(max-width:860px)');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),ramp=(x,a,b)=>ease(cl((x-a)/(b-a)));
+document.documentElement.classList.add('js');
+const dev=$('#dev'),fit=()=>dev.style.setProperty('--k',Math.min(.86,Math.max(.62,(innerHeight-120)/902),(document.documentElement.clientWidth-40)/430).toFixed(3));fit();
+// sunrise when the page opens
+const hero=$('.hero');if(!calm){const t0=performance.now(),rise=t=>{const p=1-Math.pow(1-cl((t-t0-150)/1700),3);hero.style.setProperty('--sun',p.toFixed(4));if(p<1)requestAnimationFrame(rise)};hero.style.setProperty('--sun',0);requestAnimationFrame(rise);setTimeout(()=>hero.style.setProperty('--sun',1),2600)}
+// put a point of the screen in the middle of its box and zoom to it
+const zoom=(z,x,y,w,h,dx=0)=>`translate(${(-(x-.5)*w*z+dx).toFixed(1)}px,${(-(y-.5)*h*z).toFixed(1)}px) scale(${z.toFixed(4)})`;
+
+// highlights
+const SHOTS=[['coach','rr','Ask one question. It checks your whole day.','Illustration with sample data. Answers this long use your own AI key.'],['food','rr','Eat for your goal, and for today’s work.'],['set','rr','Log a set. Rest. Climb the mountain.'],['summary','l','Beat your best. Get the medal.'],['run','l','Play back every street you ran.','Downtown Jacksonville, Florida. Sample run.'],['spirit','rr','Begin with a breath prayer, if faith is part of your day.']];
+const reel=$('#reel'),dots=$('#dots'),pp=$('#pp');
+reel.innerHTML=SHOTS.map(([v,c,t,s],i)=>`<figure class="shot${i?'':' on'}"><video muted playsinline preload="none" aria-hidden="true"></video><div class="${c}">${t}${s?`<small>${s}</small>`:''}</div></figure>`).join('');
+dots.innerHTML=SHOTS.map((s,i)=>`<button aria-label="Highlight ${i+1}: ${s[2]}"><i><b></b></i></button>`).join('');
+const cards=$$('.shot'),vids=cards.map(c=>c.querySelector('video')),db=$$('#dots button');let cur=0,play=!calm,seen=false,ended=false;
+const base=()=>vids.forEach((v,i)=>{const n='/h/day/'+SHOTS[i][0]+(tall.matches?'-tall':'');v.poster=n+'.jpg';v.src=n+'.mp4'});base();tall.addEventListener('change',()=>{base();sync()});
+const icon=()=>{pp.setAttribute('aria-label',ended?'Replay highlights':play?'Pause highlights':'Play highlights');pp.innerHTML=`<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${play&&!ended?'M5 3h4v14H5zM11 3h4v14h-4z':'M5 2.500v15l12-7.500z'}"/></svg>`};
+const sync=()=>{cards.forEach((c,i)=>c.classList.toggle('on',i===cur));db.forEach((b,i)=>{b.classList.toggle('on',i===cur);i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});vids.forEach((v,i)=>{if(i===cur&&play&&seen&&!ended)v.play().catch(()=>{});else v.pause()});icon()};
+const LEN=16,to=i=>{const c=cards[i];reel.scrollTo({left:c.offsetLeft-(reel.clientWidth-c.offsetWidth)/2,behavior:calm?'auto':'smooth'})};
+const choose=i=>{cur=i;ended=false;vids[i].currentTime=0;sync();to(i)};
+db.forEach((b,i)=>b.onclick=()=>choose(i));pp.onclick=()=>{if(ended){play=true;choose(0)}else{play=!play;sync()}};
+let rs;reel.addEventListener('scroll',()=>{clearTimeout(rs);rs=setTimeout(()=>{const m=reel.scrollLeft+reel.clientWidth/2,i=cards.reduce((a,c,j)=>Math.abs(c.offsetLeft+c.offsetWidth/2-m)<Math.abs(cards[a].offsetLeft+cards[a].offsetWidth/2-m)?j:a,0);if(i!==cur){cur=i;ended=false;vids[i].currentTime=0;sync()}},130)},{passive:true});
+reel.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&cards[cur+d]){e.preventDefault();choose(cur+d)}};
+const reelSeen=new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync();if(seen&&!calm)requestAnimationFrame(bar)},{threshold:.35});reelSeen.observe(reel);
+const bar=()=>{if(!seen)return;const v=vids[cur],L=Math.min(LEN,v.duration||LEN),p=cl(v.currentTime/L);db.forEach((b,i)=>b.querySelector('b').style.transform=`scaleX(${i===cur?p:0})`);if(play&&!ended&&p>=.985){if(cur<cards.length-1)choose(cur+1);else{ended=true;sync()}}requestAnimationFrame(bar)};sync();
+
+// closer look: text, screen, point to zoom to, zoom
+const LOOK=[['Today','Your day on one page. The sky follows the real sun, and your next workout waits on its path.','today',0],['Coach’s Call','Every morning, one clear answer. It weighs your sleep, resting heart rate and HRV against what’s usual for you.','call',.42],['Your week','Runs, lifts and rest in one plan. See what’s done and what’s left.','plan',.4],['Food','Targets rise on hard days and long runs. Eat what’s next, swap it or log your own.','food',.5],['Your coach','Tell it work ran late. It moves the run, tells you what changed and leaves an Undo.','coach',.56],['Your progress','How far to race day, how this week went, and the one thing to fix.','prog',.45],['Faith','Off until you turn it on. Then a King James verse meets the kind of morning you’re having.','verse',.6]];
+const pills=$('#pills'),spin=$('#spin'),lens=$('#lens'),ud=$('#ud'),xx=$('#xx');let sel=-1;
+lens.innerHTML=LOOK.map(l=>`<img loading="lazy" src="/h/img/r-${l[2]}.webp" alt="">`).join('');
+pills.innerHTML=LOOK.map((l,i)=>`<li style="transition-delay:${i*55}ms"><button aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.500"/><path d="M12 7.500v9M7.500 12h9"/></svg>${l[0]}</button><p tabindex="-1"><b>${l[0]}.</b> ${l[1]}</p></li>`).join('');
+const li=$$('#pills li'),scr=$$('#lens img');
+const pose=()=>{const l=LOOK[sel];spin.classList.toggle('near',!!l);if(!l)return;scr.forEach((e,i)=>e.classList.toggle('on',i===sel));const e=scr[sel],h=lens.offsetWidth*2868/1320,b=lens.offsetHeight;e.style.transform=`translateY(${Math.max(b-h,Math.min(0,b/2-h*l[3])).toFixed(1)}px)`};
+const pick=(n,f)=>{if(n===sel)return;const a=li.map(e=>[e.offsetWidth,e.offsetHeight]);sel=n;li.forEach((e,i)=>{e.classList.toggle('on',i===n);e.querySelector('button').setAttribute('aria-expanded',i===n)});
+ if(!calm)li.forEach((e,i)=>{const w=e.offsetWidth,h=e.offsetHeight;if(w!==a[i][0]||h!==a[i][1]){e.animate([{width:a[i][0]+'px',height:a[i][1]+'px'},{width:w+'px',height:h+'px'}],{duration:520,easing:'cubic-bezier(.3,.1,.1,1)'});[...e.children].forEach(k=>k.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:640}))}});
+ pose();[ud,xx].forEach(e=>e.classList.toggle('in',n>=0));ud.children[0].disabled=n<=0;ud.children[1].disabled=n>=LOOK.length-1;if(f&&n>=0)li[n].querySelector('p').focus({preventScroll:true})};
+li.forEach((e,i)=>e.querySelector('button').onclick=()=>pick(i,true));ud.children[0].onclick=()=>pick(Math.max(0,sel-1));ud.children[1].onclick=()=>pick(Math.min(LOOK.length-1,sel+1));xx.onclick=()=>{const i=sel;pick(-1);li[i].querySelector('button').focus({preventScroll:true})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel>=0&&!$('dialog[open]'))pick(-1)});
+
+// everything that follows the scroll
+const tue=$('.tue'),sky=$$('.pin>i'),tp=$('#tp'),box=$('.box'),shot=$$('#tp img'),cap=$$('.caps>div'),tb=$$('.times button'),FOC=[[.5,.3,1.4],[.5,.42,1.4],[.5,.5,1.4]];let at=0;
+const look=$('.look'),word=$('.word'),wb=$('.word b'),wg=$('.word b span'),num=$('.num'),nv=$('.num video'),nn=$('.num .n'),ns=$$('.num [data-n]'),rv=$$('.rv,.intro,.fog h2,.faith h2,.faith .lead,.priv h2,.priv .lead,.pro h2,.pro .lead,.end h2').filter(e=>!e.classList.contains('intro'));
+const prog=(e)=>{const r=e.getBoundingClientRect();return[-r.top/(r.height-innerHeight),r]},near=r=>r.top<innerHeight*1.2&&r.bottom>-innerHeight*.2;
+const frame=()=>{const H=innerHeight;
+ if(!calm)rv.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<H*1.1&&r.bottom>-50){const p=cl((H*.97-r.top)/(H*.27));e.style.opacity=(.14+.86*p).toFixed(3)}});
+ {const[p,r]=prog(look);if(calm||near(r)||r.top>=0){const q=calm?1:cl((H*.75-r.top)/(H*1.35));spin.style.opacity=ramp(q,.12,.6).toFixed(3);if(sel>=0&&q<.6)pick(-1);pills.classList.toggle('in',q>.72);look.style.setProperty('--g',(.15+.85*q).toFixed(3))}}
+ if(!calm){const[p,r]=prog(word);if(near(r)){const q=cl(p);wb.style.transform=`scale(${(1.12-.3*q).toFixed(4)})`;wg.style.opacity=(1-ramp(q,.12,.5)).toFixed(3);wb.style.opacity=(ramp((H-r.top)/H,.25,.8)*(1-ramp(q,.6,.98))).toFixed(3)}}
+ {const[p0,r]=prog(tue);if(near(r)){const x=cl(p0)*3,n=Math.min(2,Math.floor(x)),q=x-n;sky[1].style.opacity=cl((x-.75)/.5);sky[2].style.opacity=cl((x-1.75)/.5);sky[3].style.opacity=Math.max(1-cl((H*.9-r.top)/(H*.9)),0).toFixed(3);
+  const f=FOC[n],k=calm?0:ramp(q,.12,.42)*(1-ramp(q,.78,.98)),z=1+(f[2]-1)*k,w=tp.offsetWidth,h=tp.offsetHeight;tp.style.transform=`translate(${(-(f[0]-.5)*w*z*k).toFixed(1)}px,${(-(f[1]-.5)*h*z*k).toFixed(1)}px) scale(${z.toFixed(4)})`;
+  if(n!==at){at=n;[shot,cap,tb].forEach((l,j)=>l.forEach((e,i)=>j?e.classList.toggle('on',i===n):e.style.opacity=i<=n?1:0))}}}
+ {const[p,r]=prog(num);const on=near(r);if(on&&!nv.src){nv.src='/h/day/medal'+(tall.matches?'-tall':'')+'.mp4';nv.poster='/h/day/medal'+(tall.matches?'-tall':'')+'.jpg'}if(on&&!calm){if(nv.paused)nv.play().catch(()=>{})}else if(!nv.paused)nv.pause();
+  if(on){const q=calm?1:cl(p);nv.style.opacity=(1-.88*ramp(q,.22,.5)).toFixed(3);nv.style.transform=`scale(${(1.25-.25*ramp(q,0,.4)).toFixed(4)})`;const k=calm?1:ramp(q,.36,.6);nn.style.opacity=k;nn.style.transform=`translateY(${((1-k)*50).toFixed(1)}px)`;const c=calm?1:ramp(q,.4,.78);ns.forEach(e=>e.textContent=Math.round(e.dataset.n*c).toLocaleString('en-US')+(e.dataset.s||''))}}
+};
+// the city flight: drawn live, loaded only when it is close, and redrawn only while it moves
+{const jx=$('.jx'),pin=$('.jx-pin'),jc=$$('.jx-c'),mi=$('.jx-m'),mb=mi.firstChild,END=[.115,.355,.515,.7,.89,2];let draw=null,st=0,goal=0,now=-1,on=false,shown=0,raf=0;
+ const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+ const step=()=>{raf=0;const d=goal-now;now=now<0||Math.abs(d)>.25||Math.abs(d)<.00015?goal:now+d*.14;const f=draw?draw(now):cl((now-.05)/.85);mb.textContent=(f*4.18).toFixed(2);mi.style.opacity=now>.05&&now<.9?1:0;const n=END.findIndex(e=>now<e);if(n!==shown){shown=n;jc.forEach((c,i)=>c.classList.toggle('on',i===n))}if(now!==goal&&on)go()};
+ const start=()=>{if(st)return;st=1;const s=document.createElement('script');s.src='/h/city/city.js';s.onload=()=>{const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.opacity=0;pin.prepend(c);try{draw=RenuoCity.make(c,()=>{now=-1;go()});now=-1;step();c.style.opacity=1;pin.classList.add('live')}catch(e){draw=null}};document.head.append(s)};
+ const track=()=>{const[p,r]=prog(jx);on=r.top<innerHeight*1.05&&r.bottom>-50;if(r.top<innerHeight*3&&r.bottom>-innerHeight*2)start();const g=cl(p);if(g!==goal){goal=g;if(on)go();else now=goal}};
+ if(calm)mi.hidden=true;else{addEventListener('scroll',track,{passive:true});addEventListener('resize',()=>{now=-1;track();go()});track()}}
+let tick=0;const ask=()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;frame()})}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{fit();pose();ask()});frame();
+tb.forEach((b,i)=>b.onclick=()=>scrollTo({top:tue.getBoundingClientRect().top+scrollY+(tue.offsetHeight-innerHeight)*(i+.6)/3}));
+// plus buttons
+const MORE=['Take a photo or say it. Renuo looks up the foods, and nothing is saved until you check the amounts. Photos can’t show oils or exact portions, so you get the last word.','It adds up your sessions, time, distance, new records and trophies every week. Share the card, or keep it to yourself.','Tap any record to see each time you beat it. Lifts, runs, rides and your biggest weeks are all kept.','Three quests every Monday, picked to be reachable. Miss one and the next set still arrives.','A Live Activity keeps your session timer in sight. It can also hold one question to carry through the workout.','The built-in coach is free and runs on your iPhone. For longer answers, add a key from a provider you already use, or your own server. That provider bills you, and Renuo adds nothing.','Pick a route you’ve run before and watch both runs move side by side.'];
+$$('#bento .tile').forEach((c,i)=>{const t=c.querySelector('h3').textContent,m=document.createElement('div'),b=document.createElement('button');m.className='more';m.id='m'+i;const h=document.createElement('b');h.textContent=t;m.append(h,MORE[i]);b.className='plus';b.setAttribute('aria-expanded',false);b.setAttribute('aria-controls',m.id);b.setAttribute('aria-label','More about '+t.replace('.',''));b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg>';b.onclick=()=>b.setAttribute('aria-expanded',m.classList.toggle('on'));c.append(b,m)});
+// faith
+const mode=$('#mode');mode.onclick=()=>{const on=mode.getAttribute('aria-checked')!=='true';mode.setAttribute('aria-checked',on);$('#ms').textContent=on?'On':'Off';$('#fon').style.opacity=on?1:0;if(window.renuoTry&&renuoTry.S.spirit!==on)$('#faith').click()};
+const PENS=[['Yellow','#FBE6A2'],['Green','#CDEBC5'],['Blue','#C9DFFB'],['Pink','#F9D0D9']];let pen=0;const vs=$$('.leaf .v'),paint=v=>v.firstChild.style.background=v.getAttribute('aria-pressed')==='true'?PENS[v.dataset.p||0][1]:'none';
+PENS.forEach(([n,c],i)=>{const b=document.createElement('button');b.style.background=c;b.style.backgroundClip='padding-box';b.setAttribute('aria-label',n+' highlighter');b.onclick=()=>{pen=i;[...$('#pens').querySelectorAll('button')].forEach((q,j)=>{q.classList.toggle('on',i===j);q.setAttribute('aria-pressed',i===j)})};$('#pens').append(b);if(!i)b.click()});
+$('#pens').insertAdjacentHTML('beforeend','<span>Pick a color, then tap a verse.</span>');
+vs.forEach(v=>{paint(v);v.onclick=()=>{const off=v.getAttribute('aria-pressed')==='true'&&+(v.dataset.p||0)===pen;v.dataset.p=pen;v.setAttribute('aria-pressed',!off);paint(v)}});
+// every row, from the app's own comparison
+const ROWS=[['Activities, route maps and effort','Race your ghost'],['Records and their latest three steps','Your full record history'],['Apple Maps, Satellite and zone colors','Dark 3D map with coach’s notes'],['Every planned run, step by step','Routes shaped to your workout'],['Race plans, with paces from your 5K time','New paces after a race or strong runs'],['Streaks, Next Up and challenges','Weekly quests'],['This week in Activities','Weekly Wrapped'],['Coach notes and briefings read aloud','A coach who talks you through your workout'],['Your own plan, and plans the coach builds','Ready-made plans'],['Rest, lighter or keep your plan on a low morning','Recovery swaps'],['The workout builder and 3 saved workouts','Unlimited saved workouts'],['Food lookup, barcode scan and AI estimates','Meal photos and a recipe book'],['Weight and waist check-ins','Before and after photos'],['Every health metric, its charts and what it means','Renuo’s scores: readiness, recovery debt and more'],['Today against your own usual','Longer history and deeper comparisons'],['Today and your plan as widgets','Extra widgets'],['The session timer in the app','Live Activities']];
+$('#rows').innerHTML=ROWS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+// notify
+const note=$('#note');$$('[data-notify]').forEach(b=>b.onclick=()=>note.showModal());note.onclick=e=>{if(e.target===note||e.target.closest('.x'))note.close()};
+}</script></body></html>
+
