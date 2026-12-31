@@ -16,7 +16,7 @@
 </header>
 <main class="doc">
 <h1>Terms &amp; Privacy</h1>
-<p class="note">Version 2026-12-17 &middot; Renuo Labs LLC, Florida, USA</p>
+<p class="note">Version 2026-12-30 &middot; Renuo Labs LLC, Florida, USA</p>
 <section id="s1">
 <h2>1. About these terms</h2>
 <p>Renuo is a fitness and nutrition coach for healthy adults, provided by Renuo Labs LLC, a Florida limited liability company (&ldquo;Renuo Labs&rdquo;, &ldquo;we&rdquo;). It is not medical care.</p>
@@ -46,6 +46,7 @@
 </section>
 <section id="s6">
 <h2>6. Privacy</h2>
+<p>Renuo Labs runs no servers that store your workouts. Sending a workout to friends is optional: it goes from your iPhone through the app you pick, with only what you choose to show.</p>
 <p>Renuo has no Renuo account, and Renuo Labs runs no servers that store your data, so Renuo Labs never receives your profile, check-ins, food log or Apple Health data. The only data that reaches Renuo Labs is an email you choose to send, and what a friend challenge link carries when someone opens it in a web browser (6.2).</p>
 <h3 id="s6-1">6.1 What stays on your devices</h3>
 <p>Your profile, check-ins, food log and the Apple Health data you allow Renuo to read are stored and processed on this iPhone and your Apple Watch. Renuo does not sell your data or use it for advertising. Data goes to another company only through the features in 6.2.</p>
@@ -53,8 +54,9 @@
 <li>A profile photo, if you add one, stays on this iPhone and is never uploaded.</li>
 <li>Photos of meals you save to your recipe book are stored on this iPhone and in the backup files you choose to export.</li>
 <li>If you turn on the calendar on the Week tab, Renuo reads your events&rsquo; times and titles on this iPhone only and never changes your own events.</li>
-<li>If you also turn on the Renuo Coach calendar, Renuo writes your planned workouts into that one calendar of its own, and deletes it when you turn this off.</li>
+<li>If you also turn on the Renuo Coach calendar, or approve a workout for it, Renuo writes those planned workouts into that one calendar of its own. You can delete that calendar in Renuo at any time.</li>
 <li>Meal photos are read on this iPhone unless you separately agree to send them to a cloud AI (6.2).</li>
+<li>If you record a workout with Renuo on your Apple Watch, it is saved in Apple Health, with its route if you allow location.</li>
 </ul>
 <p>Renuo does not sync through iCloud. If you back up this iPhone to iCloud or a computer, Apple&rsquo;s backup can include Renuo&rsquo;s data.</p>
 <h3 id="s6-2">6.2 What leaves this iPhone, and when</h3>
@@ -65,18 +67,22 @@
 <tbody>
 <tr><th scope="row">Online food search</th><td>On by default; turn off in Settings to keep lookups on this iPhone</td><td>The words you typed for a food, or a scanned barcode number. Nothing else about you.</td><td>USDA FoodData Central and Open Food Facts</td></tr>
 <tr><th scope="row">Weather</th><td>Only if you allow approximate location</td><td>Your approximate location, to get the hourly forecast. Sunrise and sunset are worked out on this iPhone.</td><td>Apple Weather</td></tr>
-<tr><th scope="row">Cloud AI with your own account</th><td>Off until you turn it on</td><td>A summary of your profile and plan, the day&rsquo;s facts, foods you describe, what you type to the coach, and a daily snapshot: your plan, recent sessions and food, and Apple Health sleep, heart rate variability, resting heart rate, active energy and workouts from the last 7 to 14 days</td><td>The provider you choose: Claude, ChatGPT, Gemini or a server you enter</td></tr>
+<tr><th scope="row">Running routes</th><td>Only when you ask for a route</td><td>Which map squares to download, each about 5 miles across, for the area you could run in. Your exact start and the route are worked out on this iPhone and never sent.</td><td>GitHub, which hosts Renuo&rsquo;s street map files</td></tr>
+<tr><th scope="row">Cloud AI with your own account</th><td>Off until you turn it on</td><td>A summary of your profile and plan, pregnancy, breastfeeding or a recent birth if you told Renuo, including how many weeks, the day&rsquo;s facts, foods you describe, what you type to the coach, and a daily snapshot: your plan, recent sessions and food, and Apple Health sleep, heart rate variability, resting heart rate, active energy and workouts from the last 7 to 14 days, including ones that came from your watch, a file you opened or intervals.icu. Heart rate variability from intervals.icu can be part of it. Your route is not sent.</td><td>The provider you choose: Claude, ChatGPT, Gemini, Grok or a server you enter</td></tr>
 <tr><th scope="row">Meal photos to a cloud AI</th><td>Off until you separately agree</td><td>A meal photo you take or choose with Snap a meal</td><td>The cloud AI provider you chose</td></tr>
-<tr><th scope="row">Send to your watch</th><td>Off until you paste in your intervals.icu key</td><td>Only the workouts you send: each one&rsquo;s date, sport, name, duration and steps</td><td>intervals.icu, which passes them to your watch</td></tr>
+<tr><th scope="row">intervals.icu</th><td>Off until you sign in to intervals.icu or paste in your key</td><td>The workouts you send to your watch: each one&rsquo;s date, sport, name, duration and steps. To bring finished workouts in, Renuo asks your intervals.icu account for your activities by date and receives their sport, time, distance, route, heart rate, power and laps, including the watch&rsquo;s original recording. If you turn it on, Renuo also reads your heart rate variability by day.</td><td>intervals.icu, which passes planned workouts to your watch. What Renuo reads from it is saved on this iPhone.</td></tr>
+<tr><th scope="row">Garmin live sync</th><td>Off until you connect a watch. Your route is off until you turn on Save my route.</td><td>Your planned sessions go from this iPhone to your watch. Your heart rate, distance, laps, sets and, if you turn it on, your route come from your watch to this iPhone.</td><td>Only your watch and this iPhone, over Bluetooth, using Garmin&rsquo;s software.</td></tr>
+<tr><th scope="row">Connect Google Calendar</th><td>Off until you connect it</td><td>Your sign-in, on Google&rsquo;s own page, and requests for the times your main Google calendar is busy. Renuo never gets event names, places or guests, and cannot change your calendar. The sign-in and the busy times stay on this iPhone, are never sent to Renuo Labs or a cloud AI, and are deleted when you disconnect.</td><td>Google</td></tr>
 <tr><th scope="row">Friend challenges</th><td>Only when you share a challenge</td><td>Your first name, which you can edit or clear before sharing, the challenge and your progress, and a random code for this install (not for you). All of it is carried inside a getrenuo.com link.</td><td>Anyone who has the link, and the app you use to send it. If the link is opened in a web browser instead of Renuo, getrenuo.com, run by Renuo Labs through its web host, receives the link with the request. Renuo Labs does not use it for anything else.</td></tr>
+<tr><th scope="row">Workouts sent to friends</th><td>Only when you send a workout to friends</td><td>A card with the workout&rsquo;s name, date and time, plus only what you leave turned on: your first name, distance and pace, a new personal record, exercises with sets, reps and weights, calories and average heart rate. Calories and heart rate start off. Your route is never sent. If a Garmin watch recorded the workout, the card names that watch. All of it is carried inside a getrenuo.com link, or a picture if you choose that.</td><td>Anyone who has the link or picture, and the app you use to send it. If the link is opened in a web browser instead of Renuo, the workout stays in that browser and is not sent to getrenuo.com.</td></tr>
 <tr><th scope="row">Report a problem</th><td>Only after you review the email and tap Send</td><td>Your note, an optional screenshot, the coach message you picked, the app and device version, the terms version you accepted and when, recent app errors and your email address</td><td>Renuo Labs, at <a href="mailto:support@getrenuo.com">support@getrenuo.com</a></td></tr>
 </tbody>
 </table>
 </div>
-<p>Keys you paste in for intervals.icu and a cloud AI are stored only in this iPhone&rsquo;s Keychain. Remove them in Settings at any time.</p>
+<p>Keys you paste in, and your intervals.icu sign-in, are stored only in this iPhone&rsquo;s Keychain. Remove them in Settings at any time.</p>
 <p>Support emails are used only to answer you and fix the problem, and are deleted after 24 months.</p>
 <h3 id="s6-3">6.3 Health data</h3>
-<p>Apple Health data is used only to run Renuo&rsquo;s features. It is never sold and never used for advertising or marketing. It leaves this iPhone only if you turn on a cloud AI, and then only the items listed in 6.2 go to the provider you chose.</p>
+<p>Apple Health data is used only to run Renuo&rsquo;s features. It is never sold and never used for advertising or marketing. It leaves this iPhone only if you turn on a cloud AI, and then only the items listed in 6.2 go to the provider you chose, or if you send friends a challenge or a workout, with only what 6.2 lists. Workouts, routes and heart rate variability from your watch, from intervals.icu or from a file you open are treated the same way as Apple Health data. Renuo keeps routes on your own devices unless you share one yourself.</p>
 <p>If you live in Washington or Nevada, this section 6 is also Renuo&rsquo;s Consumer Health Data Privacy Policy. Because Renuo Labs does not hold your health data, you view, change and delete it yourself in the app. To withdraw consent to a cloud AI, turn that feature off in Settings. Questions and requests about support emails go to <a href="mailto:support@getrenuo.com">support@getrenuo.com</a>.</p>
 <h3 id="s6-4">6.4 Your controls and deleting Renuo</h3>
 <p>You choose what Renuo can read from Apple Health, and you can change that at any time in the Health app&rsquo;s privacy settings. If you export a backup file, keeping that file safe is up to you.</p>
@@ -84,7 +90,7 @@
 <ul>
 <li>data already in Apple Health</li>
 <li>backup files you exported</li>
-<li>challenge links you already shared</li>
+<li>challenge and workout links you already shared</li>
 <li>the Renuo Coach calendar, unless you turned it off first</li>
 <li>keys saved in the iPhone Keychain; remove them in Settings before deleting Renuo</li>
 </ul>
@@ -195,7 +201,7 @@
 <h2>18. Contact</h2>
 <p>Renuo Labs LLC &middot; <a href="mailto:support@getrenuo.com">support@getrenuo.com</a></p>
 <p>Privacy policy: <a href="/privacy.html">https://getrenuo.com/privacy.html</a></p>
-<p>Version 2026-12-17</p>
+<p>Version 2026-12-30</p>
 </section>
 </main>
 <footer>
